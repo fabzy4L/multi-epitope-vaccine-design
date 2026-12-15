@@ -9,6 +9,7 @@ Author: Fabian Alvarez-Primo, PhD
 Date: 2026-06-01
 """
 
+import re
 import markdown
 import pdfkit
 from pathlib import Path
@@ -20,6 +21,8 @@ def markdown_to_html(md_file, html_file):
     # Read markdown content
     with open(md_file, 'r', encoding='utf-8') as f:
         md_content = f.read()
+    # Author notes live in HTML comments (TODO blocks); keep them out of the published file.
+    md_content = re.sub(r'<!--.*?-->', '', md_content, flags=re.DOTALL)
 
     # Convert to HTML
     md = markdown.Markdown(extensions=['extra', 'codehilite', 'toc'])
