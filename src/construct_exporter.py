@@ -116,9 +116,9 @@ def build_docking_list(docking: dict) -> list[dict]:
             "target":             v["label"],
             "epitope":            v["epitope"],
             "hdock_score":        v["best_score"],
-            "delta_g_kcal_mol":   v["best_dg_approx"],
-            "mean_top5_dg":       v["mean_top5_dg"],
-            "threshold_kcal_mol": v["target_dg"],
+            "confidence":         v["best_confidence"],
+            "mean_top5_score":    v["mean_top5_score"],
+            "threshold_score":    v["target_score"],
             "n_models":           v["n_models"],
             "verdict":            v["status"],
         }

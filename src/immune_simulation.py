@@ -236,7 +236,9 @@ def run_immune_simulation():
     print(f"  Peak IFN-g:   {metrics.get('peak_IFNg')}")
     print(f"  Peak IL-12:   {metrics.get('peak_IL12')}")
 
-    report = {"construct": "v3_1_single_kk", "simulation": "C-ImmSim", **metrics}
+    report = {"construct": "v3_1_single_kk",
+              "simulation": "ODE-Celada-Seiden (local)",
+              **metrics}
     out_json = SIM_DIR / "immune_simulation_report.json"
     out_json.write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(f"\nReport: {out_json}")

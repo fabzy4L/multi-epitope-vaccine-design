@@ -1,8 +1,8 @@
 {
   "manifest_version": "1.0",
   "pipeline": "multi-epitope-vaccine-design",
-  "pipeline_version": "git:5368cf6",
-  "export_timestamp": "2026-06-03T02:21:36.889722+00:00",
+  "pipeline_version": "git:1c13d70",
+  "export_timestamp": "2026-12-26T16:18:53.846977+00:00",
   "construct": {
     "version_id": "v3.1",
     "sequence": "MKKLLFAIPLVVPFYSHSGGGSAPPHALSGPGPGQTLLALHRSYLTPGDGPGPGINITRFQTLLALHRSKKGPGPGLPFNDGVYFAAYRLFRKSNLKAAYFPNITNLCPFAAYVLYNSASFSTFKGGGSPAPAPGSHHHHHH",
@@ -89,9 +89,9 @@
       "target": "TLR4/MD-2",
       "epitope": "RS09 adjuvant",
       "hdock_score": -287.59,
-      "delta_g_kcal_mol": -9.59,
-      "mean_top5_dg": -9.39,
-      "threshold_kcal_mol": -8.0,
+      "confidence": 0.94,
+      "mean_top5_score": -281.76,
+      "threshold_score": -200.0,
       "n_models": 4392,
       "verdict": "BINDING_PREDICTED"
     },
@@ -100,9 +100,9 @@
       "target": "HLA-A*02:01",
       "epitope": "RLFRKSNLK / LPFNDGVYF",
       "hdock_score": -283.83,
-      "delta_g_kcal_mol": -9.46,
-      "mean_top5_dg": -9.23,
-      "threshold_kcal_mol": -8.0,
+      "confidence": 0.936,
+      "mean_top5_score": -276.8,
+      "threshold_score": -200.0,
       "n_models": 4392,
       "verdict": "BINDING_PREDICTED"
     },
@@ -111,9 +111,9 @@
       "target": "HLA-DR1",
       "epitope": "QTLLALHRSYLTPGD",
       "hdock_score": -327.22,
-      "delta_g_kcal_mol": -10.91,
-      "mean_top5_dg": -10.18,
-      "threshold_kcal_mol": -8.0,
+      "confidence": 0.972,
+      "mean_top5_score": -305.25,
+      "threshold_score": -200.0,
       "n_models": 4392,
       "verdict": "BINDING_PREDICTED"
     },
@@ -122,9 +122,9 @@
       "target": "IgG2a Fab",
       "epitope": "Surface epitopes",
       "hdock_score": -331.36,
-      "delta_g_kcal_mol": -11.05,
-      "mean_top5_dg": -10.15,
-      "threshold_kcal_mol": -7.0,
+      "confidence": 0.974,
+      "mean_top5_score": -304.61,
+      "threshold_score": -200.0,
       "n_models": 4392,
       "verdict": "BINDING_PREDICTED"
     }

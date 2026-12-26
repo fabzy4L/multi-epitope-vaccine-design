@@ -1,6 +1,6 @@
 {
   "construct": "v3_1_single_kk",
-  "simulation": "C-ImmSim",
+  "simulation": "ODE-Celada-Seiden (local)",
   "peak_IgM": 1536.2443,
   "peak_IgG": 3351.5944,
   "day_peak_IgG": 69.0,
