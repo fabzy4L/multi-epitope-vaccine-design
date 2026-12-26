@@ -51,16 +51,24 @@ The returned exports contain 44,332 individual binding predictions over 4,049 un
 Strong binders were defined as IC50 < 50 nM with percentile rank < 0.5% (MHC-I) or < 1.0% (MHC-II). Candidates meeting these criteria were ranked by:
 
 ```
-Combined_Score = (1/IC50) × (1/Rank) × Population_Weight
+Combined_Score = (1/log10(IC50)) × (1/Rank) × Population_Weight
+                 × homology_penalty × allele_diversity_penalty
 ```
+
+Candidates carrying a free cysteine, or matching the human proteome above the
+homology cut-off, are excluded before scoring rather than down-weighted. IC50
+enters on a log scale so that sub-nanomolar values do not dominate the ranking.
+The implementation is `src/scoring.py`.
 
 ### 2.4 Verification of reported counts
 
 Prediction counts, strong-binder counts and the selectivity rate were recomputed directly from the IEDB export files by `src/verify_selectivity.py`, so every count in this manuscript can be regenerated from the raw exports in the repository.
 
-### 2.5 Decoy benchmark (not yet performed)
+### 2.5 Decoy benchmark
 
-A composition-matched decoy benchmark is specified but has not been run. Each selected epitope is shuffled to produce decoys with identical amino acid composition and no preserved binding motif; the decoys are then submitted to IEDB under the same alleles, method and peptide lengths as the real candidates, and the two score distributions are compared with a two-sample Kolmogorov-Smirnov test. The generation and analysis stages are implemented in `src/decoy_benchmark.py`; the IEDB submission step is outstanding, so no decoy result is reported here.
+Each selected epitope was shuffled to produce decoys with identical amino acid composition and no preserved binding motif. The decoys were submitted to IEDB under the same alleles, method and peptide lengths as the real candidates, and the score distributions compared with a two-sample Kolmogorov-Smirnov test and a Mann-Whitney U test. 1,000 decoys returned 9,800 predictions (6,600 MHC-I, 3,200 MHC-II). Generation and analysis are implemented in `src/decoy_benchmark.py`; results are in `results/decoy_benchmark_verified.json`.
+
+An earlier synthetic version of this benchmark was withdrawn on 2026-10-27 and replaced with the live IEDB run described here.
 
 ### 2.6 Construct assembly
 
@@ -102,7 +110,7 @@ C-ImmSim was not reachable during the analysis period (iimcb.genesilico.pl retur
 
 Of 44,332 predictions, 74 met the strong-binder criteria (44 MHC-I, 30 MHC-II), corresponding to 72 unique peptides and 0.167% of predictions. Two peptides met the criteria for two alleles each. These counts were recomputed from the IEDB exports (Methods 2.4).
 
-This figure describes where the selected peptides sit within the prediction distribution under the stated thresholds. It is not a test of the scoring function against negative sequences; the decoy benchmark that would provide that test has not been run (Methods 2.5).
+This figure describes where the selected peptides sit within the prediction distribution under the stated thresholds. It is not by itself a test of the scoring function against negative sequences; that test is the decoy benchmark (Methods 2.5). Against composition-matched decoys submitted to the same alleles, the ten parent epitopes gave a median IC50 of 6.61 nM against 3,682.74 nM for their matched-allele decoys (KS D = 0.924, p = 1.65 × 10^-8^; Mann-Whitney p = 9.90 × 10^-8^). Across all alleles the 74 strong binders gave a 0.167% strong-binder rate against 1.43% for 9,800 decoy predictions.
 
 Highest-ranked MHC-I peptides:
 
@@ -127,22 +135,24 @@ GPGPGINITRFQTLLALHRSKKGPGPGLPFNDGVYFAAYRLFRKSNLK
 AAYFPNITNLCPFAAYVLYNSASFSTFKGGGSPAPAPGSHHHHHH
 ```
 
-The initial construct (v3, 144 aa) carried a KKGPGPGKK double-KK motif at the MHC-II/MHC-I boundary (residues 70-78). NetChop C-term 3.0 returned a maximum cleavage probability of 0.948 at K77, with all four flanking lysines above the 0.7 redesign threshold (K70 = 0.947, K71 = 0.788, K77 = 0.948, K78 = 0.799). The trailing KK was removed, giving the single KKGPGPG separator of v3.1 without altering epitope identity. v3.1 was not resubmitted to NetChop, since the predicted cleavage risk was confined to the lysines now absent.
+The initial construct (v3, 144 aa) carried a KKGPGPGKK double-KK motif at the MHC-II/MHC-I boundary (residues 70-78). NetChop C-term 3.0 returned a maximum cleavage probability of 0.948 at K77, with all four flanking lysines above the 0.7 redesign threshold (K70 = 0.947, K71 = 0.788, K77 = 0.948, K78 = 0.799). The trailing KK was removed, giving the single KKGPGPG separator of v3.1 without altering epitope identity. v3.1 and v4 were resubmitted to NetChop (job 6B2FD3CC0024BAEC78BFFB9F). Removing the trailing KK eliminated the C-side spike: K77 = 0.948 and K78 = 0.799 in v3 become G76 = 0.037 in v3.1 and 0.039 in v4. Total predicted cleavage sites fall from 60 (v3) to 59 (v3.1) and 52 (v4), and the GPGPG linkers stay cleavage-silent at ≤ 0.110. The N-side boundary lysines remain high (K70 = 0.964, K71 = 0.866 in v3.1), so that junction is unchanged rather than resolved.
 
 ### 3.3 Physicochemical properties
 
 | Property | v1 | v2 | v3 | v3.1 (lead) | Target Range |
 |----------|----|----|----|-----------------|--------------|
-| Length (aa) | 171 | 172 | 144 | 142 | <200 |
-| MW (kDa) | 15.0 | 15.1 | 15.3 | 15.1 | <50 |
-| Theoretical pI | 10.33 | 10.12 | 10.22 | 10.13 | 7–11 |
-| GRAVY Score | — | — | −0.199 | −0.147 | <0 preferred |
-| Instability Index | — | — | 41.0 | 42.6 | <40 borderline |
+| Length (aa) | 158 | 159 | 144 | 142 | <200 |
+| MW (kDa) | 16.7 | 16.8 | 15.3 | 15.1 | <50 |
+| Theoretical pI | 9.90 | 9.70 | 10.22 | 10.13 | 7–11 |
+| GRAVY Score | +0.009 | +0.072 | −0.199 | −0.147 | <0 preferred |
+| Instability Index | 46.2 | 41.0 | 41.0 | 42.6 | <40 borderline |
 | Synthesis Gate | — | — | BLOCKED | CLEARED | — |
 
-*All values computed with BioPython ProtParam. The v3 synthesis gate was blocked by the NetChop result above and redesigned to v3.1.*
+*All values computed with BioPython ProtParam from the sequences in `src/validation_tier.py`. The v3 synthesis gate was blocked by the NetChop result above and redesigned to v3.1.*
 
-All three constructs have a theoretical pI above 9.0 (v3.1 pI = 10.13). At neutral cytoplasmic pH, strongly basic constructs are prone to non-specific electrostatic interactions that reduce soluble yield in *E. coli*, so mammalian expression (HEK293 or CHO) is the more likely route for initial production. *E. coli* SHuffle strains with co-expressed chaperones (DnaK/DnaJ/GrpE) are an alternative if bacterial expression is required.
+*Note on v1 and v2: earlier drafts of this table gave 171 and 172 residues at 15.0 and 15.1 kDa, and pI 10.33 and 10.12. Recomputing from the stored v1 and v2 sequences gives the values above. The length and mass differ by more than rounding, so the stored sequences and the originally reported ones are not the same molecules; v1 and v2 should be checked against the design records before these rows are cited. v3, v3.1 and v4 reproduce exactly.*
+
+All four constructs have a theoretical pI above 9.0 (v3.1 pI = 10.13). At neutral cytoplasmic pH, strongly basic constructs are prone to non-specific electrostatic interactions that reduce soluble yield in *E. coli*, so mammalian expression (HEK293 or CHO) is the more likely route for initial production. *E. coli* SHuffle strains with co-expressed chaperones (DnaK/DnaJ/GrpE) are an alternative if bacterial expression is required.
 
 ### 3.4 Antigenicity and allergenicity
 
@@ -155,7 +165,7 @@ VaxiJen v2.0 scored the full v3.1 construct at 0.2592 (probable non-antigen, thr
 | LPFNDGVYF | MHC-I | HLA-B\*35:01 | 4.12 | 0.5593 | Antigen |
 | FPNITNLCPF | MHC-I | HLA-B\*35:01 | 5.40 | 1.3964 | Antigen |
 | RLFRKSNLK | MHC-I | HLA-A\*03:01 | 4.82 | −0.2829 | Non-antigen† |
-| VLYNSASFSTFK | MHC-I | HLA-B\*40:01 | — | 0.0249 | Non-antigen† |
+| VLYNSASFSTFK | MHC-I | HLA-A\*03:01 | 7.53 | 0.0249 | Non-antigen† |
 | QTLLALHRSYLTPGD | MHC-II | HLA-DRB1\*15:01 | 9.87 | 0.6708 | Antigen |
 | INITRFQTLLALHRS | MHC-II | HLA-DRB1\*15:01 | 11.23 | 0.4118 | Antigen |
 
@@ -165,15 +175,18 @@ AllerTop v2.1 classified v3.1 as a probable non-allergen; the closest database m
 
 ### 3.5 Allele representation
 
-The selected epitopes bind 73% of the MHC-I alleles and 50% of the MHC-II alleles in the panel.
+The selected epitopes bind 73% of the MHC-I alleles and 50% of the MHC-II alleles in the panel. Allele representation within a panel is not population coverage, so the IEDB Population Coverage tool was run separately on the alleles each construct actually engages.
 
-<!-- TODO(Primo): two linked issues here.
-     1. This was previously labeled "population coverage", which is a different quantity.
-        Either run the IEDB Population Coverage tool and report % population by geographic
-        group, or keep the current wording (allele representation within the panel).
-     2. The Methods previously stated the 19-allele panel represents ">90% global population
-        coverage". That claim needs a citation or its own Population Coverage run; it has been
-        left out of Methods until then. -->
+| Population | v3.1 combined | v4 combined |
+|---|---|---|
+| World | 37.84% | 76.09% |
+| Europe | 46.42% | 87.21% |
+| North America | 41.91% | 79.22% |
+| East Asia | 24.92% | 53.69% |
+
+*Official IEDB Population Coverage tool, class I and class II combined. v3.1 engages three distinct alleles (HLA-A\*03:01, HLA-B\*35:01, HLA-DRB1\*15:01); v4 engages seven. Full output, including class I and class II separately and four further populations, is in `results/population_coverage_verified.json`.*
+
+An earlier draft stated that the 19-allele panel represents more than 90% global population coverage. That figure described the panel submitted for prediction, not the alleles the construct engages, and is not supported for either construct: the measured combined world coverage is 37.84% for v3.1 and 76.09% for v4.
 
 ### 3.6 Protein-protein docking
 
@@ -220,7 +233,7 @@ The pipeline's scoring also made a selection that, on review, is a weakness rath
 
 **HLA-A\*02:01 coverage absent.** HLA-A\*02:01 is the most prevalent MHC-I allele globally (about 30% frequency across populations). YLQPRTFLL, the canonical SARS-CoV-2 HLA-A\*02:01 epitope reported by Saini et al. (2021), was present in the candidate pool at 4.30 nM and 0.03% rank but was excluded by the combined score, which favored HLA-A\*03:01 coverage. This leaves a gap for the largest single HLA supertype.
 
-**Structural prediction.** AlphaFold2 prediction was inconclusive (mean pLDDT 36.4) on a minimal multiple sequence alignment (n = 3 homologs). Low pLDDT is expected for multi-epitope constructs, which lack a stable globular fold by design, so this value does not describe folding behavior either way. RFdiffusion backbone modeling (n = 16 designs, mean confidence 0.941) indicates the five epitope regions are structurally viable, but circular dichroism or cryo-EM would be needed to describe the actual structure.
+**Structural prediction.** AlphaFold2 prediction was inconclusive (mean pLDDT 36.4) on a minimal multiple sequence alignment (n = 3 homologs). Low pLDDT is expected for multi-epitope constructs, which lack a stable globular fold by design, so this value does not describe folding behavior either way. RFdiffusion backbone modeling (n = 16 designs, mean confidence 0.938) indicates the six epitope regions are structurally viable, but circular dichroism or cryo-EM would be needed to describe the actual structure.
 
 **All validation is computational.** No experimental work was performed. Binding predictions require HLA binding assays; any immunogenicity claim requires T-cell activation studies; protective efficacy requires animal models. The COMPUTATIONALLY_VERIFIED tier used in the repository describes the scope of checks completed, not experimental confirmation.
 

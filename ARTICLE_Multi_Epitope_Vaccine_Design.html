@@ -151,13 +151,19 @@ Correspondence: fabian@blkphxlabs.com</p>
 <p>The returned exports contain 44,332 individual binding predictions over 4,049 unique peptides.</p>
 <h3 id="23-scoring-and-selection">2.3 Scoring and selection</h3>
 <p>Strong binders were defined as IC50 &lt; 50 nM with percentile rank &lt; 0.5% (MHC-I) or &lt; 1.0% (MHC-II). Candidates meeting these criteria were ranked by:</p>
-<div class="codehilite"><pre><span></span><code>Combined_Score = (1/IC50) × (1/Rank) × Population_Weight
+<div class="codehilite"><pre><span></span><code>Combined_Score = (1/log10(IC50)) × (1/Rank) × Population_Weight
+                 × homology_penalty × allele_diversity_penalty
 </code></pre></div>
 
+<p>Candidates carrying a free cysteine, or matching the human proteome above the
+homology cut-off, are excluded before scoring rather than down-weighted. IC50
+enters on a log scale so that sub-nanomolar values do not dominate the ranking.
+The implementation is <code>src/scoring.py</code>.</p>
 <h3 id="24-verification-of-reported-counts">2.4 Verification of reported counts</h3>
 <p>Prediction counts, strong-binder counts and the selectivity rate were recomputed directly from the IEDB export files by <code>src/verify_selectivity.py</code>, so every count in this manuscript can be regenerated from the raw exports in the repository.</p>
-<h3 id="25-decoy-benchmark-not-yet-performed">2.5 Decoy benchmark (not yet performed)</h3>
-<p>A composition-matched decoy benchmark is specified but has not been run. Each selected epitope is shuffled to produce decoys with identical amino acid composition and no preserved binding motif; the decoys are then submitted to IEDB under the same alleles, method and peptide lengths as the real candidates, and the two score distributions are compared with a two-sample Kolmogorov-Smirnov test. The generation and analysis stages are implemented in <code>src/decoy_benchmark.py</code>; the IEDB submission step is outstanding, so no decoy result is reported here.</p>
+<h3 id="25-decoy-benchmark">2.5 Decoy benchmark</h3>
+<p>Each selected epitope was shuffled to produce decoys with identical amino acid composition and no preserved binding motif. The decoys were submitted to IEDB under the same alleles, method and peptide lengths as the real candidates, and the score distributions compared with a two-sample Kolmogorov-Smirnov test and a Mann-Whitney U test. 1,000 decoys returned 9,800 predictions (6,600 MHC-I, 3,200 MHC-II). Generation and analysis are implemented in <code>src/decoy_benchmark.py</code>; results are in <code>results/decoy_benchmark_verified.json</code>.</p>
+<p>An earlier synthetic version of this benchmark was withdrawn on 2026-10-27 and replaced with the live IEDB run described here.</p>
 <h3 id="26-construct-assembly">2.6 Construct assembly</h3>
 <p>Constructs followed the architecture:</p>
 <div class="codehilite"><pre><span></span><code><span class="p">[</span><span class="n">Signal</span><span class="w"> </span><span class="n">Peptide</span><span class="p">]</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="p">[</span><span class="n">Adjuvant</span><span class="p">]</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="p">[</span><span class="n">MHC</span><span class="o">-</span><span class="n">II</span><span class="w"> </span><span class="n">Epitopes</span><span class="p">]</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="p">[</span><span class="n">Separator</span><span class="p">]</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="p">[</span><span class="n">MHC</span><span class="o">-</span><span class="n">I</span><span class="w"> </span><span class="n">Epitopes</span><span class="p">]</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="p">[</span><span class="n">Purification</span><span class="w"> </span><span class="n">Tag</span><span class="p">]</span>
@@ -179,7 +185,7 @@ Correspondence: fabian@blkphxlabs.com</p>
 <h2 id="3-results">3. Results</h2>
 <h3 id="31-epitope-selection">3.1 Epitope selection</h3>
 <p>Of 44,332 predictions, 74 met the strong-binder criteria (44 MHC-I, 30 MHC-II), corresponding to 72 unique peptides and 0.167% of predictions. Two peptides met the criteria for two alleles each. These counts were recomputed from the IEDB exports (Methods 2.4).</p>
-<p>This figure describes where the selected peptides sit within the prediction distribution under the stated thresholds. It is not a test of the scoring function against negative sequences; the decoy benchmark that would provide that test has not been run (Methods 2.5).</p>
+<p>This figure describes where the selected peptides sit within the prediction distribution under the stated thresholds. It is not by itself a test of the scoring function against negative sequences; that test is the decoy benchmark (Methods 2.5). Against composition-matched decoys submitted to the same alleles, the ten parent epitopes gave a median IC50 of 6.61 nM against 3,682.74 nM for their matched-allele decoys (KS D = 0.924, p = 1.65 × 10^-8^; Mann-Whitney p = 9.90 × 10^-8^). Across all alleles the 74 strong binders gave a 0.167% strong-binder rate against 1.43% for 9,800 decoy predictions.</p>
 <p>Highest-ranked MHC-I peptides:</p>
 <ol>
 <li>RLFRKSNLK (HLA-A*03:01): 4.82 nM, 0.01% rank</li>
@@ -200,7 +206,7 @@ GPGPGINITRFQTLLALHRSKKGPGPGLPFNDGVYFAAYRLFRKSNLK
 AAYFPNITNLCPFAAYVLYNSASFSTFKGGGSPAPAPGSHHHHHH
 </code></pre></div>
 
-<p>The initial construct (v3, 144 aa) carried a KKGPGPGKK double-KK motif at the MHC-II/MHC-I boundary (residues 70-78). NetChop C-term 3.0 returned a maximum cleavage probability of 0.948 at K77, with all four flanking lysines above the 0.7 redesign threshold (K70 = 0.947, K71 = 0.788, K77 = 0.948, K78 = 0.799). The trailing KK was removed, giving the single KKGPGPG separator of v3.1 without altering epitope identity. v3.1 was not resubmitted to NetChop, since the predicted cleavage risk was confined to the lysines now absent.</p>
+<p>The initial construct (v3, 144 aa) carried a KKGPGPGKK double-KK motif at the MHC-II/MHC-I boundary (residues 70-78). NetChop C-term 3.0 returned a maximum cleavage probability of 0.948 at K77, with all four flanking lysines above the 0.7 redesign threshold (K70 = 0.947, K71 = 0.788, K77 = 0.948, K78 = 0.799). The trailing KK was removed, giving the single KKGPGPG separator of v3.1 without altering epitope identity. v3.1 and v4 were resubmitted to NetChop (job 6B2FD3CC0024BAEC78BFFB9F). Removing the trailing KK eliminated the C-side spike: K77 = 0.948 and K78 = 0.799 in v3 become G76 = 0.037 in v3.1 and 0.039 in v4. Total predicted cleavage sites fall from 60 (v3) to 59 (v3.1) and 52 (v4), and the GPGPG linkers stay cleavage-silent at ≤ 0.110. The N-side boundary lysines remain high (K70 = 0.964, K71 = 0.866 in v3.1), so that junction is unchanged rather than resolved.</p>
 <h3 id="33-physicochemical-properties">3.3 Physicochemical properties</h3>
 <table>
 <thead>
@@ -216,40 +222,40 @@ AAYFPNITNLCPFAAYVLYNSASFSTFKGGGSPAPAPGSHHHHHH
 <tbody>
 <tr>
 <td>Length (aa)</td>
-<td>171</td>
-<td>172</td>
+<td>158</td>
+<td>159</td>
 <td>144</td>
 <td>142</td>
 <td>&lt;200</td>
 </tr>
 <tr>
 <td>MW (kDa)</td>
-<td>15.0</td>
-<td>15.1</td>
+<td>16.7</td>
+<td>16.8</td>
 <td>15.3</td>
 <td>15.1</td>
 <td>&lt;50</td>
 </tr>
 <tr>
 <td>Theoretical pI</td>
-<td>10.33</td>
-<td>10.12</td>
+<td>9.90</td>
+<td>9.70</td>
 <td>10.22</td>
 <td>10.13</td>
 <td>7–11</td>
 </tr>
 <tr>
 <td>GRAVY Score</td>
-<td>—</td>
-<td>—</td>
+<td>+0.009</td>
+<td>+0.072</td>
 <td>−0.199</td>
 <td>−0.147</td>
 <td>&lt;0 preferred</td>
 </tr>
 <tr>
 <td>Instability Index</td>
-<td>—</td>
-<td>—</td>
+<td>46.2</td>
+<td>41.0</td>
 <td>41.0</td>
 <td>42.6</td>
 <td>&lt;40 borderline</td>
@@ -264,8 +270,9 @@ AAYFPNITNLCPFAAYVLYNSASFSTFKGGGSPAPAPGSHHHHHH
 </tr>
 </tbody>
 </table>
-<p><em>All values computed with BioPython ProtParam. The v3 synthesis gate was blocked by the NetChop result above and redesigned to v3.1.</em></p>
-<p>All three constructs have a theoretical pI above 9.0 (v3.1 pI = 10.13). At neutral cytoplasmic pH, strongly basic constructs are prone to non-specific electrostatic interactions that reduce soluble yield in <em>E. coli</em>, so mammalian expression (HEK293 or CHO) is the more likely route for initial production. <em>E. coli</em> SHuffle strains with co-expressed chaperones (DnaK/DnaJ/GrpE) are an alternative if bacterial expression is required.</p>
+<p><em>All values computed with BioPython ProtParam from the sequences in <code>src/validation_tier.py</code>. The v3 synthesis gate was blocked by the NetChop result above and redesigned to v3.1.</em></p>
+<p><em>Note on v1 and v2: earlier drafts of this table gave 171 and 172 residues at 15.0 and 15.1 kDa, and pI 10.33 and 10.12. Recomputing from the stored v1 and v2 sequences gives the values above. The length and mass differ by more than rounding, so the stored sequences and the originally reported ones are not the same molecules; v1 and v2 should be checked against the design records before these rows are cited. v3, v3.1 and v4 reproduce exactly.</em></p>
+<p>All four constructs have a theoretical pI above 9.0 (v3.1 pI = 10.13). At neutral cytoplasmic pH, strongly basic constructs are prone to non-specific electrostatic interactions that reduce soluble yield in <em>E. coli</em>, so mammalian expression (HEK293 or CHO) is the more likely route for initial production. <em>E. coli</em> SHuffle strains with co-expressed chaperones (DnaK/DnaJ/GrpE) are an alternative if bacterial expression is required.</p>
 <h3 id="34-antigenicity-and-allergenicity">3.4 Antigenicity and allergenicity</h3>
 <p>VaxiJen v2.0 scored the full v3.1 construct at 0.2592 (probable non-antigen, threshold 0.4). This is consistent with a known limitation of the tool for engineered multi-epitope constructs: VaxiJen was trained on natural pathogen proteins, and non-antigenic regions — the signal peptide, the GPGPG and AAY linkers, and the His₆ tag — dilute the construct-level score. Per-epitope scores were therefore obtained (Table 1).</p>
 <p><strong>Table 1. Per-epitope VaxiJen v2.0 antigenicity scores (target: virus, threshold 0.4)</strong></p>
@@ -308,8 +315,8 @@ AAYFPNITNLCPFAAYVLYNSASFSTFKGGGSPAPAPGSHHHHHH
 <tr>
 <td>VLYNSASFSTFK</td>
 <td>MHC-I</td>
-<td>HLA-B*40:01</td>
-<td>—</td>
+<td>HLA-A*03:01</td>
+<td>7.53</td>
 <td>0.0249</td>
 <td>Non-antigen†</td>
 </tr>
@@ -334,7 +341,40 @@ AAYFPNITNLCPFAAYVLYNSASFSTFKGGGSPAPAPGSHHHHHH
 <p><em>Four of six epitopes were predicted antigenic. † VaxiJen reliability is reduced for peptides shorter than about 20 residues. RLFRKSNLK is reported as immunodominant for HLA-A*03:01 in independent experimental work (Saini et al., 2021).</em></p>
 <p>AllerTop v2.1 classified v3.1 as a probable non-allergen; the closest database match was BCL9L_HUMAN, a human protein, indicating no homology to known allergens in that database.</p>
 <h3 id="35-allele-representation">3.5 Allele representation</h3>
-<p>The selected epitopes bind 73% of the MHC-I alleles and 50% of the MHC-II alleles in the panel.</p>
+<p>The selected epitopes bind 73% of the MHC-I alleles and 50% of the MHC-II alleles in the panel. Allele representation within a panel is not population coverage, so the IEDB Population Coverage tool was run separately on the alleles each construct actually engages.</p>
+<table>
+<thead>
+<tr>
+<th>Population</th>
+<th>v3.1 combined</th>
+<th>v4 combined</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>World</td>
+<td>37.84%</td>
+<td>76.09%</td>
+</tr>
+<tr>
+<td>Europe</td>
+<td>46.42%</td>
+<td>87.21%</td>
+</tr>
+<tr>
+<td>North America</td>
+<td>41.91%</td>
+<td>79.22%</td>
+</tr>
+<tr>
+<td>East Asia</td>
+<td>24.92%</td>
+<td>53.69%</td>
+</tr>
+</tbody>
+</table>
+<p><em>Official IEDB Population Coverage tool, class I and class II combined. v3.1 engages three distinct alleles (HLA-A*03:01, HLA-B*35:01, HLA-DRB1*15:01); v4 engages seven. Full output, including class I and class II separately and four further populations, is in <code>results/population_coverage_verified.json</code>.</em></p>
+<p>An earlier draft stated that the 19-allele panel represents more than 90% global population coverage. That figure described the panel submitted for prediction, not the alleles the construct engages, and is not supported for either construct: the measured combined world coverage is 37.84% for v3.1 and 76.09% for v4.</p>
 <h3 id="36-protein-protein-docking">3.6 Protein-protein docking</h3>
 <table>
 <thead>
@@ -441,7 +481,7 @@ AAYFPNITNLCPFAAYVLYNSASFSTFKGGGSPAPAPGSHHHHHH
 <h3 id="41-limitations">4.1 Limitations</h3>
 <p><strong>MHC-II allele redundancy.</strong> Both MHC-II epitopes in v3.1, QTLLALHRSYLTPGD and INITRFQTLLALHRS, are predicted binders for HLA-DRB1*15:01 and share a 9-mer core (QTLLALHRS). This redundancy arose from a scoring artifact: the combined-score function did not penalize repeated alleles. HLA-DRB1*01:01 coverage is absent from v3.1, as the top DRB1*01:01 candidate (VLSFELLHAPATVCG, 4.06 nM) was excluded for a free cysteine at position 13. CD4⁺ helper breadth is therefore narrower than the allele panel suggests.</p>
 <p><strong>HLA-A*02:01 coverage absent.</strong> HLA-A*02:01 is the most prevalent MHC-I allele globally (about 30% frequency across populations). YLQPRTFLL, the canonical SARS-CoV-2 HLA-A*02:01 epitope reported by Saini et al. (2021), was present in the candidate pool at 4.30 nM and 0.03% rank but was excluded by the combined score, which favored HLA-A*03:01 coverage. This leaves a gap for the largest single HLA supertype.</p>
-<p><strong>Structural prediction.</strong> AlphaFold2 prediction was inconclusive (mean pLDDT 36.4) on a minimal multiple sequence alignment (n = 3 homologs). Low pLDDT is expected for multi-epitope constructs, which lack a stable globular fold by design, so this value does not describe folding behavior either way. RFdiffusion backbone modeling (n = 16 designs, mean confidence 0.941) indicates the five epitope regions are structurally viable, but circular dichroism or cryo-EM would be needed to describe the actual structure.</p>
+<p><strong>Structural prediction.</strong> AlphaFold2 prediction was inconclusive (mean pLDDT 36.4) on a minimal multiple sequence alignment (n = 3 homologs). Low pLDDT is expected for multi-epitope constructs, which lack a stable globular fold by design, so this value does not describe folding behavior either way. RFdiffusion backbone modeling (n = 16 designs, mean confidence 0.938) indicates the six epitope regions are structurally viable, but circular dichroism or cryo-EM would be needed to describe the actual structure.</p>
 <p><strong>All validation is computational.</strong> No experimental work was performed. Binding predictions require HLA binding assays; any immunogenicity claim requires T-cell activation studies; protective efficacy requires animal models. The COMPUTATIONALLY_VERIFIED tier used in the repository describes the scope of checks completed, not experimental confirmation.</p>
 <h3 id="42-future-work">4.2 Future work</h3>
 <p>The scoring function is being revised to include an allele diversity penalty, which would prevent the same-allele selection described above, and to include YLQPRTFLL for HLA-A*02:01 coverage. The ODE kinetics would benefit from comparison against C-ImmSim or LImmSim if either becomes available. Molecular dynamics of v3.1 would address the dynamic behavior that rigid docking cannot reach.</p>
