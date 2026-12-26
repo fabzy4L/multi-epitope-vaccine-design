@@ -47,7 +47,7 @@ def create_pipeline_architecture():
         (1.5, 8.5, 2.5, 0.6, 'MHC-I Epitopes\n3,380 candidates', 'process'),
         (6, 8.5, 2.5, 0.6, 'MHC-II Epitopes\n894 candidates', 'process'),
         (4, 7.2, 2, 0.6, 'IEDB Batch Submission\n9 files, 19 HLA alleles', 'analysis'),
-        (4, 5.9, 2, 0.6, 'Statistical Analysis\n44,359 predictions', 'analysis'),
+        (4, 5.9, 2, 0.6, 'Statistical Analysis\n44,332 predictions', 'analysis'),
         (1.5, 4.6, 2.5, 0.6, 'MHC-I Strong Binders\n44 epitopes', 'output'),
         (6, 4.6, 2.5, 0.6, 'MHC-II Strong Binders\n30 epitopes', 'output'),
         (4, 3.3, 2, 0.6, 'Multi-Criteria Selection\n10 final epitopes', 'validation'),
@@ -105,8 +105,8 @@ def create_pipeline_architecture():
 
     # Add key statistics
     stats_text = """Key Achievements:
-- 44,359 predictions processed
-- 0.17% selectivity (74/44,359)
+- 44,332 predictions processed
+- 0.167% selectivity (74/44,332)
 - Sub-5nM binding affinities
 - 3 validated constructs"""
 
@@ -185,10 +185,10 @@ def create_statistical_overview():
 
     # Prediction volume pie chart
     ax1 = fig.add_subplot(gs[0, 0])
-    predictions_data = [37195, 7164]  # MHC-I, MHC-II
-    labels = ['MHC-I Predictions\n(37,195)', 'MHC-II Predictions\n(7,164)']
+    predictions_data = [37180, 7152]  # MHC-I, MHC-II
+    labels = ['MHC-I Predictions\n(37,180)', 'MHC-II Predictions\n(7,152)']
     ax1.pie(predictions_data, labels=labels, autopct='%1.1f%%', colors=['lightblue', 'lightcoral'])
-    ax1.set_title('Binding Predictions Processed\n(44,359 total)', fontweight='bold')
+    ax1.set_title('Binding Predictions Processed\n(44,332 total)', fontweight='bold')
 
     # Strong binder selection
     ax2 = fig.add_subplot(gs[0, 1])

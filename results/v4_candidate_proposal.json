@@ -1,0 +1,45 @@
+{
+  "construct_id": "v4_candidate_proposal",
+  "status": "PROPOSED_NOT_YET_SCORED",
+  "derived_from": "v3.1",
+  "changes": [
+    {
+      "flag": "FLAG_01",
+      "action": "Cys8->Ser substitution in MHC-I #3",
+      "from": "FPNITNLCPF",
+      "to": "FPNITNLSPF",
+      "note": "Removes free cysteine aggregation risk; requires IEDB NetMHCpan-4.1 re-scoring on HLA-B*35:01."
+    },
+    {
+      "flag": "FLAG_02",
+      "action": "Replace redundant DRB1*15:01 MHC-II #2",
+      "from": "INITRFQTLLALHRS (HLA-DRB1*15:01, 11.23 nM, 0.20%, shares QTLLALHRS core with MHC-II #1)",
+      "to": "VNFNFNGLTGTGVLT (HLA-DRB1*01:01, 5.35 nM, 0.62%, 0 Cys)",
+      "note": "Directly from verified_strong_binders.csv (#2 overall MHC-II strong binder, zero cysteines)."
+    },
+    {
+      "flag": "FLAG_03",
+      "action": "Replace weaker duplicated A*03:01 MHC-I #4",
+      "from": "VLYNSASFSTFK (HLA-A*03:01, 7.53 nM, 0.02%, VaxiJen 0.0249 non-antigen)",
+      "to": "YLQPRTFLL (HLA-A*02:01 4.30 nM / 0.03%; HLA-B*08:01 19.89 nM / 0.03%; 0 Cys)",
+      "note": "Directly from verified_strong_binders.csv; adds HLA-A*02:01 and HLA-B*08:01 coverage."
+    }
+  ],
+  "sequence": "MKKLLFAIPLVVPFYSHSGGGSAPPHALSGPGPGQTLLALHRSYLTPGDGPGPGVNFNFNGLTGTGVLTKKGPGPGLPFNDGVYFAAYRLFRKSNLKAAYFPNITNLSPFAAYYLQPRTFLLGGGSPAPAPGSHHHHHH",
+  "length_aa": 139,
+  "molecular_weight_kda": 14.613,
+  "theoretical_pi": 10.06,
+  "gravy_score": -0.151,
+  "free_cysteines": 0,
+  "alleles_covered_in_panel": {
+    "mhc_i": ["HLA-A*02:01", "HLA-A*03:01", "HLA-B*08:01", "HLA-B*35:01"],
+    "mhc_ii": ["HLA-DRB1*01:01", "HLA-DRB1*15:01"],
+    "note": "HLA-B*35:01 binding for substituted FPNITNLSPF awaits IEDB re-scoring."
+  },
+  "pending_external_steps": [
+    "IEDB NetMHCpan-4.1 re-score for FPNITNLSPF",
+    "IEDB decoy submission for results/decoy_candidates.fasta",
+    "IEDB Population Coverage run for v3.1 and v4 epitope panels",
+    "NetChop 3.1, VaxiJen v2.0, AllerTop v2.1, ToxinPred, AlphaFold2/RFdiffusion, and HDOCKlite reruns on v3.1 and v4"
+  ]
+}

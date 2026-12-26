@@ -49,6 +49,7 @@ EPITOPES = {ep: (CONSTRUCT.find(ep), CONSTRUCT.find(ep) + len(ep) - 1)
                 "LPFNDGVYF",
                 "RLFRKSNLK",
                 "FPNITNLCPF",
+                "VLYNSASFSTFK",
             ]}
 
 LINKERS = {
@@ -80,6 +81,8 @@ def parse_pdb_bfactors(pdb_path: str) -> np.ndarray:
 def analyze_backbone_ensemble(pdb_dir: str) -> pd.DataFrame:
     """Analyze all RFdiffusion output PDBs. 16 expected."""
     pdb_files = sorted(Path(pdb_dir).glob("v3_optimized_*.pdb"))
+    if not pdb_files:
+        pdb_files = sorted(Path(pdb_dir).glob("best_design*.pdb"))
 
     if not pdb_files:
         raise FileNotFoundError(
@@ -130,7 +133,7 @@ def plot_ensemble_epitope_scores(df: pd.DataFrame, output_path: str):
     bp = ax.boxplot(data, labels=labels, patch_artist=True,
                     medianprops=dict(color="#f1f5f9", lw=2))
 
-    colors = ["#e63946", "#2a9d8f", "#e9c46a", "#f4a261", "#a8dadc"]
+    colors = ["#e63946", "#2a9d8f", "#e9c46a", "#f4a261", "#a8dadc", "#c084fc"]
     for patch, color in zip(bp["boxes"], colors):
         patch.set_facecolor(color)
         patch.set_alpha(0.7)
@@ -215,9 +218,9 @@ def generate_rfdiffusion_report(df: pd.DataFrame, output_path: str) -> dict:
 
 def run_rfdiffusion_analysis():
     PDB_DIR    = "results/RFDiffusion/v3_optimized_vozb8.result/outputs"
-    CSV_OUT    = "results/rfdiffusion/ensemble_scores.csv"
-    FIG_OUT    = "results/rfdiffusion/ensemble_epitope_confidence.png"
-    REPORT_OUT = "results/rfdiffusion/rfdiffusion_structural_report.json"
+    CSV_OUT    = "results/RFDiffusion/ensemble_scores.csv"
+    FIG_OUT    = "results/RFDiffusion/ensemble_epitope_confidence.png"
+    REPORT_OUT = "results/RFDiffusion/rfdiffusion_structural_report.json"
 
     print("=== Step 1: Mapping epitope positions ===")
     for name, (s, e) in EPITOPES.items():

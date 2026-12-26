@@ -37,7 +37,7 @@
       "score": 0.0249,
       "predicted_antigen": false,
       "verdict": "NON-ANTIGEN",
-      "label": "MHC-I  HLA-B*40:01"
+      "label": "MHC-I  HLA-A*03:01  7.53 nM"
     },
     "QTLLALHRSYLTPGD": {
       "score": 0.6708,
