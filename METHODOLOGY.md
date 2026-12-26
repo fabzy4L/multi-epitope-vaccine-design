@@ -291,7 +291,7 @@ MKKLLFAIPLVVPFYSHSGGGSAPPHALS...HHHHHH
 - Mouse IgG2a (PDB: 1IGT) - Antibody interaction model
 
 **Analysis Criteria:**
-- Binding energy (Delta-G < -8 kcal/mol)
+- HDOCK docking score < -200 (arbitrary units from a knowledge-based potential, not a free energy)
 - Interface area (>400 A^2)  
 - Hydrogen bond formation
 - Geometric complementarity

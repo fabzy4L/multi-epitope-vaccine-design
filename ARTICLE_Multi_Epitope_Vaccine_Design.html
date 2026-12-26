@@ -134,7 +134,7 @@ ORCID: https://orcid.org/0000-0002-6917-723X
 Correspondence: fabian@blkphxlabs.com</p>
 <hr />
 <h2 id="abstract">Abstract</h2>
-<p>Multi-epitope vaccine design requires reducing a large pool of candidate peptides to a small set suitable for assembly into a single construct. This study reports an immunoinformatics pipeline applied to the SARS-CoV-2 spike S1 subunit, together with the construct it produced and the computational checks performed on that construct. A sliding-window scan generated candidate peptides, which were submitted to the IEDB Analysis Resource (NetMHCpan-4.1, NetMHCIIpan-4.0) across 19 HLA alleles. The returned exports contain 44,332 binding predictions over 4,049 unique peptides, of which 74 (0.167%, 72 unique peptides) met the strong-binder criteria. Three multi-epitope constructs were assembled. The lead candidate, v3.1 (142 amino acids, 15.1 kDa), carries four MHC-I and two MHC-II epitopes with predicted affinities below 12 nM, an RS09 TLR4-agonist peptide, and a single KKGPGPG junction adopted after NetChop C-term 3.0 analysis predicted a maximum cleavage probability of 0.948 at the original double-KK junction. Rigid-body protein-protein docking (HDOCKlite) against TLR4/MD-2, HLA-A*02:01, HLA-DR1 and IgG2a Fab returned scores corresponding to approximate ΔG values of −9.46 to −11.05 kcal/mol. An ODE implementation of the Celada-Seiden framework predicted a Th1-skewed response with peak IgG of 3,351 AU at day 69 under a three-dose schedule. All results are computational; no binding, immunogenicity or efficacy has been measured experimentally.</p>
+<p>Multi-epitope vaccine design requires reducing a large pool of candidate peptides to a small set suitable for assembly into a single construct. This study reports an immunoinformatics pipeline applied to the SARS-CoV-2 spike S1 subunit, together with the construct it produced and the computational checks performed on that construct. A sliding-window scan generated candidate peptides, which were submitted to the IEDB Analysis Resource (NetMHCpan-4.1, NetMHCIIpan-4.0) across 19 HLA alleles. The returned exports contain 44,332 binding predictions over 4,049 unique peptides, of which 74 (0.167%, 72 unique peptides) met the strong-binder criteria. Three multi-epitope constructs were assembled. The lead candidate, v3.1 (142 amino acids, 15.1 kDa), carries four MHC-I and two MHC-II epitopes with predicted affinities below 12 nM, an RS09 TLR4-agonist peptide, and a single KKGPGPG junction adopted after NetChop C-term 3.0 analysis predicted a maximum cleavage probability of 0.948 at the original double-KK junction. Rigid-body protein-protein docking (HDOCKlite) against TLR4/MD-2, HLA-A*02:01, HLA-DR1 and IgG2a Fab returned docking scores of −283.83 to −331.36, corresponding to HDOCK confidence scores of 0.94 to 0.97. An ODE implementation of the Celada-Seiden framework predicted a Th1-skewed response with peak IgG of 3,351 AU at day 69 under a three-dose schedule. All results are computational; no binding, immunogenicity or efficacy has been measured experimentally.</p>
 <p><strong>Keywords:</strong> immunoinformatics; multi-epitope vaccine; SARS-CoV-2; MHC binding prediction; in silico design</p>
 <hr />
 <h2 id="1-introduction">1. Introduction</h2>
@@ -173,7 +173,7 @@ Correspondence: fabian@blkphxlabs.com</p>
 <h3 id="210-structural-modeling">2.10 Structural modeling</h3>
 <p>Structures were predicted with AlphaFold2 (ColabFold) and backbone viability was assessed with RFdiffusion (n = 16 designs).</p>
 <h3 id="211-protein-protein-docking">2.11 Protein-protein docking</h3>
-<p>Rigid-body docking was performed with HDOCKlite v1.1 (Yan et al., 2017) using the AlphaFold2 rank-1 model of v3.1 (<code>vaccine_v3_rank001.pdb</code>) against four receptors: TLR4/MD-2 (3FXI), HLA-A*02:01 (1HHH), HLA-DR1 (1DLH) and IgG2a Fab (1IGT). All 4,392 rotational models were evaluated per run. HDOCK scores were converted to approximate ΔG by an empirical linear factor (score / 30.0). Thresholds were set at ΔG ≤ −8.0 kcal/mol (TLR4, MHC) and ≤ −7.0 kcal/mol (IgG).</p>
+<p>Rigid-body docking was performed with HDOCKlite v1.1 (Yan et al., 2017) using the AlphaFold2 rank-1 model of v3.1 (<code>vaccine_v3_rank001.pdb</code>) against four receptors: TLR4/MD-2 (3FXI), HLA-A*02:01 (1HHH), HLA-DR1 (1DLH) and IgG2a Fab (1IGT). All 4,392 rotational models were evaluated per run. HDOCK scores are reported in the arbitrary units of the program's knowledge-based statistical potential; they are not free energies and were not converted to kcal/mol. Confidence scores were computed from the docking score as 1 / (1 + exp(0.02 × (score + 150))). A docking score below −200 was taken as the threshold for a plausible binding mode.</p>
 <h3 id="212-immune-kinetics-simulation">2.12 Immune kinetics simulation</h3>
 <p>C-ImmSim was not reachable during the analysis period (iimcb.genesilico.pl returned HTTP 404; the original server at 150.146.60.148 was unreachable). Kinetics were therefore modeled with a custom ODE implementation of the Celada-Seiden framework (Perelson &amp; Weisbuch, 1997; Carneiro et al., 1996; Antia et al., 2005; Pappalardo et al., 2016), which approximates the same differential equation system. Parameters: three doses at days 1, 28 and 56; 100 AU antigen per dose; RS09 modeled as a 4× IL-12 enhancement; HLA-A*03:01 and HLA-DRB1*15:01; 360-day window.</p>
 <h2 id="3-results">3. Results</h2>
@@ -343,7 +343,7 @@ AAYFPNITNLCPFAAYVLYNSASFSTFKGGGSPAPAPGSHHHHHH
 <th>PDB</th>
 <th>Interaction tested</th>
 <th>HDOCK Score</th>
-<th>ΔG (approx.)</th>
+<th>Confidence score</th>
 <th>Threshold met</th>
 </tr>
 </thead>
@@ -353,7 +353,7 @@ AAYFPNITNLCPFAAYVLYNSASFSTFKGGGSPAPAPGSHHHHHH
 <td>3FXI</td>
 <td>RS09 adjuvant with the MD-2 pocket</td>
 <td>−287.59</td>
-<td>−9.59 kcal/mol</td>
+<td>0.940</td>
 <td>Yes</td>
 </tr>
 <tr>
@@ -361,7 +361,7 @@ AAYFPNITNLCPFAAYVLYNSASFSTFKGGGSPAPAPGSHHHHHH
 <td>1HHH</td>
 <td>MHC-I epitopes with the peptide-binding groove</td>
 <td>−283.83</td>
-<td>−9.46 kcal/mol</td>
+<td>0.936</td>
 <td>Yes</td>
 </tr>
 <tr>
@@ -369,7 +369,7 @@ AAYFPNITNLCPFAAYVLYNSASFSTFKGGGSPAPAPGSHHHHHH
 <td>1DLH</td>
 <td>MHC-II epitopes with the α-β cleft</td>
 <td>−327.22</td>
-<td>−10.91 kcal/mol</td>
+<td>0.972</td>
 <td>Yes</td>
 </tr>
 <tr>
@@ -377,13 +377,13 @@ AAYFPNITNLCPFAAYVLYNSASFSTFKGGGSPAPAPGSHHHHHH
 <td>1IGT</td>
 <td>Structural complementarity for a humoral response</td>
 <td>−331.36</td>
-<td>−11.05 kcal/mol</td>
+<td>0.974</td>
 <td>Yes</td>
 </tr>
 </tbody>
 </table>
-<p><em>ΔG approximated from the HDOCK score by an empirical linear conversion (score / 30.0).</em></p>
-<p>All four targets met their thresholds. HLA-DR1 and IgG2a Fab returned the strongest predicted interactions (ΔG &lt; −10.5 kcal/mol), which is in the same direction as the individual VaxiJen scores for the two MHC-II epitopes (0.6708 and 0.4118). The TLR4/MD-2 result is consistent with RS09 engaging the innate pathway as described for TLR4 agonist peptides (Kim et al., 2025).</p>
+<p><em>Confidence score computed from the HDOCK docking score as 1 / (1 + exp(0.02 × (score + 150))). The docking score is in arbitrary units and is not a free energy.</em></p>
+<p>All four targets met their thresholds. HLA-DR1 and IgG2a Fab returned the strongest predicted interactions (docking scores below −327, confidence above 0.97), which is in the same direction as the individual VaxiJen scores for the two MHC-II epitopes (0.6708 and 0.4118). The TLR4/MD-2 result is consistent with RS09 engaging the innate pathway as described for TLR4 agonist peptides (Kim et al., 2025).</p>
 <p>HDOCK scores reflect static rigid-receptor geometry and do not capture induced fit or binding-pathway effects. These results are supportive rather than definitive, and surface plasmon resonance or biolayer interferometry would be required before synthesis.</p>
 <h3 id="37-immune-kinetics-simulation">3.7 Immune kinetics simulation</h3>
 <table>

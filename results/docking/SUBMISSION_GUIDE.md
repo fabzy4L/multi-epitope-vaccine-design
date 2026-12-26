@@ -50,9 +50,9 @@ Then run: `python src/docking_analysis.py`
 
 ## Success Criteria
 
-| Target | ΔG threshold | Contact requirement |
+| Target | HDOCK score threshold | Contact requirement |
 |--------|-------------|---------------------|
-| TLR4/MD-2 | < −8 kcal/mol | RS09 residues (MPKKKRKV) within 5Å of MD-2 pocket |
-| HLA-A\*02:01 | < −8 kcal/mol | RLFRKSNLK or LPFNDGVYF in peptide-binding groove |
-| HLA-DR1 | < −8 kcal/mol | QTLLALHRSYLTPGD or INITRFQTLLALHRS near alpha-beta cleft |
-| IgG Fab | < −7 kcal/mol | Any surface-exposed epitope region contacting CDRs |
+| TLR4/MD-2 | < −200 | RS09 residues (MPKKKRKV) within 5Å of MD-2 pocket |
+| HLA-A\*02:01 | < −200 | RLFRKSNLK or LPFNDGVYF in peptide-binding groove |
+| HLA-DR1 | < −200 | QTLLALHRSYLTPGD or INITRFQTLLALHRS near alpha-beta cleft |
+| IgG Fab | < −200 | Any surface-exposed epitope region contacting CDRs |
