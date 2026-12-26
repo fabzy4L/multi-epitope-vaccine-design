@@ -1,0 +1,333 @@
+{
+  "timestamp_utc": "2026-12-26T13:37:15.001929+00:00",
+  "v4_epitope_panel": {
+    "mhc_i": {
+      "LPFNDGVYF": {
+        "best": {
+          "allele": "HLA-B*35:01",
+          "ic50_nm": 4.12,
+          "rank_pct": 0.02
+        },
+        "strong_binders": [
+          {
+            "allele": "HLA-B*35:01",
+            "ic50_nm": 4.12,
+            "rank_pct": 0.02
+          }
+        ]
+      },
+      "RLFRKSNLK": {
+        "best": {
+          "allele": "HLA-A*03:01",
+          "ic50_nm": 4.82,
+          "rank_pct": 0.01
+        },
+        "strong_binders": [
+          {
+            "allele": "HLA-A*03:01",
+            "ic50_nm": 4.82,
+            "rank_pct": 0.01
+          }
+        ]
+      },
+      "FPNITNLSPF": {
+        "best": {
+          "allele": "HLA-B*35:01",
+          "ic50_nm": 4.7,
+          "rank_pct": 0.02
+        },
+        "strong_binders": [
+          {
+            "allele": "HLA-B*35:01",
+            "ic50_nm": 4.7,
+            "rank_pct": 0.02
+          },
+          {
+            "allele": "HLA-B*07:02",
+            "ic50_nm": 40.26,
+            "rank_pct": 0.11
+          }
+        ]
+      },
+      "FPNITNLCPF": {
+        "best": {
+          "allele": "HLA-B*35:01",
+          "ic50_nm": 5.4,
+          "rank_pct": 0.02
+        },
+        "strong_binders": [
+          {
+            "allele": "HLA-B*35:01",
+            "ic50_nm": 5.4,
+            "rank_pct": 0.02
+          }
+        ]
+      },
+      "YLQPRTFLL": {
+        "best": {
+          "allele": "HLA-A*02:01",
+          "ic50_nm": 4.3,
+          "rank_pct": 0.03
+        },
+        "strong_binders": [
+          {
+            "allele": "HLA-A*02:01",
+            "ic50_nm": 4.3,
+            "rank_pct": 0.03
+          },
+          {
+            "allele": "HLA-B*08:01",
+            "ic50_nm": 19.89,
+            "rank_pct": 0.03
+          }
+        ]
+      }
+    },
+    "mhc_ii": {
+      "QTLLALHRSYLTPGD": {
+        "best": {
+          "allele": "HLA-DRB1*15:01",
+          "ic50_nm": 20.27,
+          "rank_pct": 0.5,
+          "core": "LALHRSYLT"
+        },
+        "strong_binders": [
+          {
+            "allele": "HLA-DRB1*15:01",
+            "ic50_nm": 20.27,
+            "rank_pct": 0.5,
+            "core": "LALHRSYLT"
+          }
+        ]
+      },
+      "VNFNFNGLTGTGVLT": {
+        "best": {
+          "allele": "HLA-DRB1*01:01",
+          "ic50_nm": 6.03,
+          "rank_pct": 0.56,
+          "core": "FNGLTGTGV"
+        },
+        "strong_binders": [
+          {
+            "allele": "HLA-DRB1*01:01",
+            "ic50_nm": 6.03,
+            "rank_pct": 0.56,
+            "core": "FNGLTGTGV"
+          }
+        ]
+      }
+    }
+  },
+  "processing_comparison": {
+    "v3": {
+      "length_aa": 144,
+      "epitopes": [
+        {
+          "peptide": "LPFNDGVYF",
+          "allele": "HLA-B*35:01",
+          "start": 79,
+          "end": 87,
+          "proteasome_score": 1.5437,
+          "tap_score": 1.062,
+          "mhc_score": -0.5441,
+          "processing_score": 2.6057,
+          "total_score": 2.0616,
+          "ic50_nm": 3.5
+        },
+        {
+          "peptide": "RLFRKSNLK",
+          "allele": "HLA-A*03:01",
+          "start": 91,
+          "end": 99,
+          "proteasome_score": 1.0016,
+          "tap_score": 0.3436,
+          "mhc_score": -0.7482,
+          "processing_score": 1.3453,
+          "total_score": 0.5971,
+          "ic50_nm": 5.6
+        },
+        {
+          "peptide": "FPNITNLCPF",
+          "allele": "HLA-B*35:01",
+          "start": 103,
+          "end": 112,
+          "proteasome_score": 1.2122,
+          "tap_score": 0.8634,
+          "mhc_score": -0.5911,
+          "processing_score": 2.0756,
+          "total_score": 1.4846,
+          "ic50_nm": 3.9
+        },
+        {
+          "peptide": "VLYNSASFSTFK",
+          "allele": "HLA-A*03:01",
+          "start": 116,
+          "end": 127,
+          "proteasome_score": 0.9522,
+          "tap_score": 0.297,
+          "mhc_score": -0.9445,
+          "processing_score": 1.2492,
+          "total_score": 0.3047,
+          "ic50_nm": 8.8
+        }
+      ],
+      "junction_neoepitopes_ic50_lt_500nm": [
+        {
+          "peptide": "LLALHRSKK",
+          "allele": "HLA-A*03:01",
+          "start": 63,
+          "end": 71,
+          "ic50_nm": 57.5,
+          "proteasome_score": 0.8712,
+          "total_score": -0.6638
+        },
+        {
+          "peptide": "TLLALHRSK",
+          "allele": "HLA-A*03:01",
+          "start": 62,
+          "end": 70,
+          "ic50_nm": 62.4,
+          "proteasome_score": 0.8706,
+          "total_score": -0.736
+        }
+      ]
+    },
+    "v3.1": {
+      "length_aa": 142,
+      "epitopes": [
+        {
+          "peptide": "LPFNDGVYF",
+          "allele": "HLA-B*35:01",
+          "start": 77,
+          "end": 85,
+          "proteasome_score": 1.5437,
+          "tap_score": 1.0051,
+          "mhc_score": -0.5441,
+          "processing_score": 2.5489,
+          "total_score": 2.0048,
+          "ic50_nm": 3.5
+        },
+        {
+          "peptide": "RLFRKSNLK",
+          "allele": "HLA-A*03:01",
+          "start": 89,
+          "end": 97,
+          "proteasome_score": 1.0016,
+          "tap_score": 0.3436,
+          "mhc_score": -0.7482,
+          "processing_score": 1.3453,
+          "total_score": 0.5971,
+          "ic50_nm": 5.6
+        },
+        {
+          "peptide": "FPNITNLCPF",
+          "allele": "HLA-B*35:01",
+          "start": 101,
+          "end": 110,
+          "proteasome_score": 1.2122,
+          "tap_score": 0.8634,
+          "mhc_score": -0.5911,
+          "processing_score": 2.0756,
+          "total_score": 1.4846,
+          "ic50_nm": 3.9
+        },
+        {
+          "peptide": "VLYNSASFSTFK",
+          "allele": "HLA-A*03:01",
+          "start": 114,
+          "end": 125,
+          "proteasome_score": 0.9522,
+          "tap_score": 0.297,
+          "mhc_score": -0.9445,
+          "processing_score": 1.2492,
+          "total_score": 0.3047,
+          "ic50_nm": 8.8
+        }
+      ],
+      "junction_neoepitopes_ic50_lt_500nm": [
+        {
+          "peptide": "LLALHRSKK",
+          "allele": "HLA-A*03:01",
+          "start": 63,
+          "end": 71,
+          "ic50_nm": 57.5,
+          "proteasome_score": 0.8712,
+          "total_score": -0.6638
+        },
+        {
+          "peptide": "TLLALHRSK",
+          "allele": "HLA-A*03:01",
+          "start": 62,
+          "end": 70,
+          "ic50_nm": 62.4,
+          "proteasome_score": 0.8706,
+          "total_score": -0.736
+        }
+      ]
+    },
+    "v4": {
+      "length_aa": 139,
+      "epitopes": [
+        {
+          "peptide": "LPFNDGVYF",
+          "allele": "HLA-B*35:01",
+          "start": 77,
+          "end": 85,
+          "proteasome_score": 1.5437,
+          "tap_score": 1.0051,
+          "mhc_score": -0.5441,
+          "processing_score": 2.5489,
+          "total_score": 2.0048,
+          "ic50_nm": 3.5
+        },
+        {
+          "peptide": "RLFRKSNLK",
+          "allele": "HLA-A*03:01",
+          "start": 89,
+          "end": 97,
+          "proteasome_score": 1.0016,
+          "tap_score": 0.3436,
+          "mhc_score": -0.7482,
+          "processing_score": 1.3453,
+          "total_score": 0.5971,
+          "ic50_nm": 5.6
+        },
+        {
+          "peptide": "FPNITNLSPF",
+          "allele": "HLA-B*35:01",
+          "start": 101,
+          "end": 110,
+          "proteasome_score": 1.0855,
+          "tap_score": 0.8634,
+          "mhc_score": -0.6232,
+          "processing_score": 1.9489,
+          "total_score": 1.3257,
+          "ic50_nm": 4.2
+        },
+        {
+          "peptide": "YLQPRTFLL",
+          "allele": "HLA-A*02:01",
+          "start": 114,
+          "end": 122,
+          "proteasome_score": 1.4717,
+          "tap_score": 0.38,
+          "mhc_score": -0.6628,
+          "processing_score": 1.8517,
+          "total_score": 1.189,
+          "ic50_nm": 4.6
+        }
+      ],
+      "junction_neoepitopes_ic50_lt_500nm": [
+        {
+          "peptide": "LTGTGVLTK",
+          "allele": "HLA-A*03:01",
+          "start": 62,
+          "end": 70,
+          "ic50_nm": 200.0,
+          "proteasome_score": 1.0513,
+          "total_score": -1.1385
+        }
+      ]
+    }
+  }
+}

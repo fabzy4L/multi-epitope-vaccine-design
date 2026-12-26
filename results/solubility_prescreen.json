@@ -48,5 +48,17 @@
     ],
     "proceed_to_alphafold": false,
     "recommendation": "Manual review required before AlphaFold submission"
+  },
+  {
+    "construct_id": "v4_cys_free_broad_hla",
+    "gravy_score": -0.151,
+    "theoretical_pi": 10.06,
+    "instability_index": 40.1,
+    "max_hydrophobic_stretch": 3,
+    "risk_flags": [
+      "HIGH_PI_EXPRESSION_RISK"
+    ],
+    "proceed_to_alphafold": false,
+    "recommendation": "Manual review required before AlphaFold submission"
   }
 ]

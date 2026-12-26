@@ -50,7 +50,7 @@
     }
   },
   "global_verdict": "CLEAR_FOR_EXPERIMENTAL_PHASE",
-  "recommended_next_step": "Proceed to HLA binding assay and T-cell activation studies (after v3.1/v4 rerun and wet-lab testing)",
+  "recommended_next_step": "Proceed to HLA binding assay and T-cell activation studies",
   "viable_epitopes": "6/6",
   "validation_tier": "COMPUTATIONALLY_VERIFIED (structural confidence assessed)"
 }

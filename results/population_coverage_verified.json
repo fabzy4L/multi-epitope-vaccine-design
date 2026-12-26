@@ -1,0 +1,355 @@
+{
+  "status": "VERIFIED_OFFICIAL_IEDB_POPULATION_COVERAGE",
+  "tool_source": "https://downloads.iedb.org/tools/retrieve_package.php?tool=population",
+  "timestamp_utc": "2026-12-26T14:12:30.091118+00:00",
+  "populations": [
+    "World",
+    "Europe",
+    "North America",
+    "East Asia",
+    "South Asia",
+    "South America",
+    "West Africa",
+    "East Africa"
+  ],
+  "constructs": {
+    "v3.1": {
+      "epitope_alleles": [
+        {
+          "peptide": "LPFNDGVYF",
+          "alleles": [
+            "HLA-B*35:01"
+          ]
+        },
+        {
+          "peptide": "RLFRKSNLK",
+          "alleles": [
+            "HLA-A*03:01"
+          ]
+        },
+        {
+          "peptide": "FPNITNLCPF",
+          "alleles": [
+            "HLA-B*35:01"
+          ]
+        },
+        {
+          "peptide": "VLYNSASFSTFK",
+          "alleles": [
+            "HLA-A*03:01"
+          ]
+        },
+        {
+          "peptide": "QTLLALHRSYLTPGD",
+          "alleles": [
+            "HLA-DRB1*15:01"
+          ]
+        },
+        {
+          "peptide": "INITRFQTLLALHRS",
+          "alleles": [
+            "HLA-DRB1*15:01"
+          ]
+        }
+      ],
+      "coverage": {
+        "I": {
+          "World": {
+            "coverage_pct": 23.81,
+            "average_hit": 0.5,
+            "pc90": 0.26
+          },
+          "Europe": {
+            "coverage_pct": 32.92,
+            "average_hit": 0.71,
+            "pc90": 0.3
+          },
+          "North America": {
+            "coverage_pct": 24.76,
+            "average_hit": 0.53,
+            "pc90": 0.27
+          },
+          "East Asia": {
+            "coverage_pct": 14.51,
+            "average_hit": 0.29,
+            "pc90": 0.23
+          },
+          "South Asia": {
+            "coverage_pct": 17.56,
+            "average_hit": 0.37,
+            "pc90": 0.24
+          },
+          "South America": {
+            "coverage_pct": 9.91,
+            "average_hit": 0.2,
+            "pc90": 0.22
+          },
+          "West Africa": {
+            "coverage_pct": 25.95,
+            "average_hit": 0.55,
+            "pc90": 0.27
+          },
+          "East Africa": {
+            "coverage_pct": 11.66,
+            "average_hit": 0.24,
+            "pc90": 0.23
+          }
+        },
+        "II": {
+          "World": {
+            "coverage_pct": 18.41,
+            "average_hit": 0.37,
+            "pc90": 0.25
+          },
+          "Europe": {
+            "coverage_pct": 20.13,
+            "average_hit": 0.4,
+            "pc90": 0.25
+          },
+          "North America": {
+            "coverage_pct": 22.79,
+            "average_hit": 0.46,
+            "pc90": 0.26
+          },
+          "East Asia": {
+            "coverage_pct": 12.18,
+            "average_hit": 0.24,
+            "pc90": 0.23
+          },
+          "South Asia": {
+            "coverage_pct": 16.45,
+            "average_hit": 0.33,
+            "pc90": 0.24
+          },
+          "South America": {
+            "coverage_pct": 5.2,
+            "average_hit": 0.1,
+            "pc90": 0.21
+          },
+          "West Africa": {
+            "coverage_pct": 5.36,
+            "average_hit": 0.11,
+            "pc90": 0.21
+          },
+          "East Africa": {
+            "coverage_pct": 0.4,
+            "average_hit": 0.01,
+            "pc90": 0.2
+          }
+        },
+        "combined": {
+          "World": {
+            "coverage_pct": 37.84,
+            "average_hit": 0.87,
+            "pc90": 0.32
+          },
+          "Europe": {
+            "coverage_pct": 46.42,
+            "average_hit": 1.11,
+            "pc90": 0.37
+          },
+          "North America": {
+            "coverage_pct": 41.91,
+            "average_hit": 0.99,
+            "pc90": 0.34
+          },
+          "East Asia": {
+            "coverage_pct": 24.92,
+            "average_hit": 0.54,
+            "pc90": 0.27
+          },
+          "South Asia": {
+            "coverage_pct": 31.12,
+            "average_hit": 0.69,
+            "pc90": 0.29
+          },
+          "South America": {
+            "coverage_pct": 14.59,
+            "average_hit": 0.31,
+            "pc90": 0.23
+          },
+          "West Africa": {
+            "coverage_pct": 29.92,
+            "average_hit": 0.66,
+            "pc90": 0.29
+          },
+          "East Africa": {
+            "coverage_pct": 12.01,
+            "average_hit": 0.25,
+            "pc90": 0.23
+          }
+        }
+      }
+    },
+    "v4": {
+      "epitope_alleles": [
+        {
+          "peptide": "LPFNDGVYF",
+          "alleles": [
+            "HLA-B*35:01"
+          ]
+        },
+        {
+          "peptide": "RLFRKSNLK",
+          "alleles": [
+            "HLA-A*03:01"
+          ]
+        },
+        {
+          "peptide": "FPNITNLSPF",
+          "alleles": [
+            "HLA-B*35:01",
+            "HLA-B*07:02"
+          ]
+        },
+        {
+          "peptide": "YLQPRTFLL",
+          "alleles": [
+            "HLA-A*02:01",
+            "HLA-B*08:01"
+          ]
+        },
+        {
+          "peptide": "QTLLALHRSYLTPGD",
+          "alleles": [
+            "HLA-DRB1*15:01"
+          ]
+        },
+        {
+          "peptide": "VNFNFNGLTGTGVLT",
+          "alleles": [
+            "HLA-DRB1*01:01"
+          ]
+        }
+      ],
+      "coverage": {
+        "I": {
+          "World": {
+            "coverage_pct": 66.42,
+            "average_hit": 0.96,
+            "pc90": 0.3
+          },
+          "Europe": {
+            "coverage_pct": 80.73,
+            "average_hit": 1.32,
+            "pc90": 0.52
+          },
+          "North America": {
+            "coverage_pct": 68.21,
+            "average_hit": 1.04,
+            "pc90": 0.31
+          },
+          "East Asia": {
+            "coverage_pct": 40.83,
+            "average_hit": 0.6,
+            "pc90": 0.17
+          },
+          "South Asia": {
+            "coverage_pct": 31.17,
+            "average_hit": 0.41,
+            "pc90": 0.15
+          },
+          "South America": {
+            "coverage_pct": 35.36,
+            "average_hit": 0.43,
+            "pc90": 0.15
+          },
+          "West Africa": {
+            "coverage_pct": 50.68,
+            "average_hit": 0.8,
+            "pc90": 0.2
+          },
+          "East Africa": {
+            "coverage_pct": 39.36,
+            "average_hit": 0.5,
+            "pc90": 0.16
+          }
+        },
+        "II": {
+          "World": {
+            "coverage_pct": 28.79,
+            "average_hit": 0.3,
+            "pc90": 0.14
+          },
+          "Europe": {
+            "coverage_pct": 33.64,
+            "average_hit": 0.35,
+            "pc90": 0.15
+          },
+          "North America": {
+            "coverage_pct": 34.63,
+            "average_hit": 0.36,
+            "pc90": 0.15
+          },
+          "East Asia": {
+            "coverage_pct": 21.73,
+            "average_hit": 0.22,
+            "pc90": 0.13
+          },
+          "South Asia": {
+            "coverage_pct": 24.89,
+            "average_hit": 0.26,
+            "pc90": 0.13
+          },
+          "South America": {
+            "coverage_pct": 9.15,
+            "average_hit": 0.09,
+            "pc90": 0.11
+          },
+          "West Africa": {
+            "coverage_pct": 9.7,
+            "average_hit": 0.1,
+            "pc90": 0.11
+          },
+          "East Africa": {
+            "coverage_pct": 4.35,
+            "average_hit": 0.04,
+            "pc90": 0.1
+          }
+        },
+        "combined": {
+          "World": {
+            "coverage_pct": 76.09,
+            "average_hit": 1.26,
+            "pc90": 0.42
+          },
+          "Europe": {
+            "coverage_pct": 87.21,
+            "average_hit": 1.68,
+            "pc90": 0.78
+          },
+          "North America": {
+            "coverage_pct": 79.22,
+            "average_hit": 1.41,
+            "pc90": 0.48
+          },
+          "East Asia": {
+            "coverage_pct": 53.69,
+            "average_hit": 0.83,
+            "pc90": 0.22
+          },
+          "South Asia": {
+            "coverage_pct": 48.3,
+            "average_hit": 0.66,
+            "pc90": 0.19
+          },
+          "South America": {
+            "coverage_pct": 41.27,
+            "average_hit": 0.52,
+            "pc90": 0.17
+          },
+          "West Africa": {
+            "coverage_pct": 55.46,
+            "average_hit": 0.9,
+            "pc90": 0.22
+          },
+          "East Africa": {
+            "coverage_pct": 41.99,
+            "average_hit": 0.54,
+            "pc90": 0.17
+          }
+        }
+      }
+    }
+  }
+}

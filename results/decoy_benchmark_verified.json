@@ -1,0 +1,152 @@
+{
+  "status": "VERIFIED_REAL_IEDB",
+  "replaces": "results/RETRACTED_decoy_benchmark.md",
+  "timestamp_utc": "2026-12-26T13:36:21.550549+00:00",
+  "methods": {
+    "mhc_i": "IEDB netmhcpan_ba (NetMHCpan-4.1)",
+    "mhc_ii": "IEDB netmhciipan_ba (NetMHCIIpan-4.0)"
+  },
+  "counts": {
+    "n_decoys": 1000,
+    "total_decoy_predictions": 9800,
+    "decoy_predictions_mhc_i": 6600,
+    "decoy_predictions_mhc_ii": 3200,
+    "decoy_strong_binders_all_alleles": 140,
+    "decoy_strong_binder_rate_all_pct": 1.4286,
+    "decoy_strong_binders_parent_allele": 37,
+    "decoy_strong_binder_rate_parent_allele_pct": 3.7,
+    "s1_strong_binders": 74,
+    "s1_total_predictions": 44332,
+    "s1_strong_binder_rate_pct": 0.1669
+  },
+  "distributions": {
+    "parent_10_median_ic50_nm": 6.61,
+    "s1_74_median_ic50_nm": 23.54,
+    "decoy_parent_allele_median_ic50_nm": 3682.74,
+    "decoy_all_alleles_median_ic50_nm": 12111.38,
+    "decoy_parent_allele_median_rank_pct": 12.0,
+    "decoy_all_alleles_median_rank_pct": 18.0
+  },
+  "tests": {
+    "parent10_vs_decoys1000_matched_allele_ic50": {
+      "ks_D": 0.924,
+      "ks_p": 1.651e-08,
+      "mwu_U": 109.0,
+      "mwu_z": -5.329,
+      "mwu_p": 9.898e-08
+    },
+    "s1_74_vs_decoys9800_all_alleles_ic50": {
+      "ks_D": 0.9613,
+      "ks_p": 3.193e-61,
+      "mwu_U": 12752.0,
+      "mwu_z": -14.321,
+      "mwu_p": 1.618e-46
+    },
+    "s1_74_vs_decoys9800_all_alleles_rank": {
+      "ks_D": 0.9367,
+      "ks_p": 3.758e-58
+    }
+  },
+  "per_parent": {
+    "RLFRKSNLK": {
+      "mhc_class": "I",
+      "allele": "HLA-A*03:01",
+      "parent_ic50_nm": 4.82,
+      "n_decoys": 100,
+      "decoy_median_ic50_nm": 25018.91,
+      "decoy_min_ic50_nm": 12.68,
+      "decoy_strong_binders": 5,
+      "decoy_sb_rate_pct": 5.0
+    },
+    "LPFNDGVYF": {
+      "mhc_class": "I",
+      "allele": "HLA-B*35:01",
+      "parent_ic50_nm": 4.12,
+      "n_decoys": 100,
+      "decoy_median_ic50_nm": 19249.56,
+      "decoy_min_ic50_nm": 3.16,
+      "decoy_strong_binders": 3,
+      "decoy_sb_rate_pct": 3.0
+    },
+    "FPNITNLCPF": {
+      "mhc_class": "I",
+      "allele": "HLA-B*35:01",
+      "parent_ic50_nm": 5.4,
+      "n_decoys": 100,
+      "decoy_median_ic50_nm": 24372.42,
+      "decoy_min_ic50_nm": 15.42,
+      "decoy_strong_binders": 2,
+      "decoy_sb_rate_pct": 2.0
+    },
+    "YLQPRTFLL": {
+      "mhc_class": "I",
+      "allele": "HLA-A*02:01",
+      "parent_ic50_nm": 4.3,
+      "n_decoys": 100,
+      "decoy_median_ic50_nm": 16315.16,
+      "decoy_min_ic50_nm": 25.25,
+      "decoy_strong_binders": 4,
+      "decoy_sb_rate_pct": 4.0
+    },
+    "VASQSIIAY": {
+      "mhc_class": "I",
+      "allele": "HLA-B*35:01",
+      "parent_ic50_nm": 7.81,
+      "n_decoys": 100,
+      "decoy_median_ic50_nm": 16336.8,
+      "decoy_min_ic50_nm": 9.37,
+      "decoy_strong_binders": 4,
+      "decoy_sb_rate_pct": 4.0
+    },
+    "LYNSASFSTF": {
+      "mhc_class": "I",
+      "allele": "HLA-A*24:02",
+      "parent_ic50_nm": 8.16,
+      "n_decoys": 100,
+      "decoy_median_ic50_nm": 10924.12,
+      "decoy_min_ic50_nm": 9.95,
+      "decoy_strong_binders": 4,
+      "decoy_sb_rate_pct": 4.0
+    },
+    "VLSFELLHAPATVCG": {
+      "mhc_class": "II",
+      "allele": "HLA-DRB1*01:01",
+      "parent_ic50_nm": 4.06,
+      "n_decoys": 100,
+      "decoy_median_ic50_nm": 105.0,
+      "decoy_min_ic50_nm": 6.36,
+      "decoy_strong_binders": 1,
+      "decoy_sb_rate_pct": 1.0
+    },
+    "QTLLALHRSYLTPGD": {
+      "mhc_class": "II",
+      "allele": "HLA-DRB1*15:01",
+      "parent_ic50_nm": 9.87,
+      "n_decoys": 100,
+      "decoy_median_ic50_nm": 792.49,
+      "decoy_min_ic50_nm": 16.61,
+      "decoy_strong_binders": 2,
+      "decoy_sb_rate_pct": 2.0
+    },
+    "INITRFQTLLALHRS": {
+      "mhc_class": "II",
+      "allele": "HLA-DRB1*15:01",
+      "parent_ic50_nm": 11.23,
+      "n_decoys": 100,
+      "decoy_median_ic50_nm": 87.44,
+      "decoy_min_ic50_nm": 5.22,
+      "decoy_strong_binders": 12,
+      "decoy_sb_rate_pct": 12.0
+    },
+    "QTLLALHRSYLT": {
+      "mhc_class": "II",
+      "allele": "HLA-DRB1*15:01",
+      "parent_ic50_nm": 45.82,
+      "n_decoys": 100,
+      "decoy_median_ic50_nm": 2108.49,
+      "decoy_min_ic50_nm": 61.19,
+      "decoy_strong_binders": 0,
+      "decoy_sb_rate_pct": 0.0
+    }
+  }
+}

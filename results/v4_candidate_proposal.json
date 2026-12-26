@@ -1,28 +1,28 @@
 {
-  "construct_id": "v4_candidate_proposal",
-  "status": "PROPOSED_NOT_YET_SCORED",
+  "construct_id": "v4_cys_free_broad_hla",
+  "status": "IEDB_BINDING_PROCESSING_AND_COVERAGE_VERIFIED",
   "derived_from": "v3.1",
   "changes": [
     {
       "flag": "FLAG_01",
       "action": "Cys8->Ser substitution in MHC-I #3",
-      "from": "FPNITNLCPF",
-      "to": "FPNITNLSPF",
-      "note": "Removes free cysteine aggregation risk; requires IEDB NetMHCpan-4.1 re-scoring on HLA-B*35:01."
+      "from": "FPNITNLCPF (HLA-B*35:01 5.40 nM, 0.02%)",
+      "to": "FPNITNLSPF (HLA-B*35:01 4.70 nM, 0.02%; HLA-B*07:02 40.26 nM, 0.11%)",
+      "note": "Verified on live IEDB netmhcpan_ba: removes free cysteine, strengthens HLA-B*35:01 binding, and adds HLA-B*07:02 strong binding."
     },
     {
       "flag": "FLAG_02",
       "action": "Replace redundant DRB1*15:01 MHC-II #2",
       "from": "INITRFQTLLALHRS (HLA-DRB1*15:01, 11.23 nM, 0.20%, shares QTLLALHRS core with MHC-II #1)",
-      "to": "VNFNFNGLTGTGVLT (HLA-DRB1*01:01, 5.35 nM, 0.62%, 0 Cys)",
-      "note": "Directly from verified_strong_binders.csv (#2 overall MHC-II strong binder, zero cysteines)."
+      "to": "VNFNFNGLTGTGVLT (HLA-DRB1*01:01, 5.35 nM original / 6.03 nM live IEDB, 0.56% rank, 0 Cys)",
+      "note": "Verified on live IEDB netmhciipan_ba; adds HLA-DRB1*01:01 without free cysteines."
     },
     {
       "flag": "FLAG_03",
       "action": "Replace weaker duplicated A*03:01 MHC-I #4",
       "from": "VLYNSASFSTFK (HLA-A*03:01, 7.53 nM, 0.02%, VaxiJen 0.0249 non-antigen)",
       "to": "YLQPRTFLL (HLA-A*02:01 4.30 nM / 0.03%; HLA-B*08:01 19.89 nM / 0.03%; 0 Cys)",
-      "note": "Directly from verified_strong_binders.csv; adds HLA-A*02:01 and HLA-B*08:01 coverage."
+      "note": "Verified on live IEDB netmhcpan_ba; adds HLA-A*02:01 and HLA-B*08:01 and improves IEDB processing total score from 0.30 to 1.19."
     }
   ],
   "sequence": "MKKLLFAIPLVVPFYSHSGGGSAPPHALSGPGPGQTLLALHRSYLTPGDGPGPGVNFNFNGLTGTGVLTKKGPGPGLPFNDGVYFAAYRLFRKSNLKAAYFPNITNLSPFAAYYLQPRTFLLGGGSPAPAPGSHHHHHH",
@@ -30,16 +30,24 @@
   "molecular_weight_kda": 14.613,
   "theoretical_pi": 10.06,
   "gravy_score": -0.151,
+  "instability_index": 40.10,
+  "max_hydrophobic_stretch": 3,
   "free_cysteines": 0,
   "alleles_covered_in_panel": {
-    "mhc_i": ["HLA-A*02:01", "HLA-A*03:01", "HLA-B*08:01", "HLA-B*35:01"],
-    "mhc_ii": ["HLA-DRB1*01:01", "HLA-DRB1*15:01"],
-    "note": "HLA-B*35:01 binding for substituted FPNITNLSPF awaits IEDB re-scoring."
+    "mhc_i": ["HLA-A*02:01", "HLA-A*03:01", "HLA-B*07:02", "HLA-B*08:01", "HLA-B*35:01"],
+    "mhc_ii": ["HLA-DRB1*01:01", "HLA-DRB1*15:01"]
   },
-  "pending_external_steps": [
-    "IEDB NetMHCpan-4.1 re-score for FPNITNLSPF",
-    "IEDB decoy submission for results/decoy_candidates.fasta",
-    "IEDB Population Coverage run for v3.1 and v4 epitope panels",
-    "NetChop 3.1, VaxiJen v2.0, AllerTop v2.1, ToxinPred, AlphaFold2/RFdiffusion, and HDOCKlite reruns on v3.1 and v4"
+  "iedb_population_coverage_world": {
+    "class_i_pct": 66.42,
+    "class_ii_pct": 28.79,
+    "combined_pct": 76.09,
+    "europe_combined_pct": 87.21,
+    "north_america_combined_pct": 79.22,
+    "vs_v3_1_world_combined_pct": 37.84
+  },
+  "pending_in_silico_steps": [
+    "NetChop 3.1 per-residue cleavage check on v3.1 and v4",
+    "VaxiJen v2.0, AllerTop v2.1, and ToxinPred screening on v4",
+    "AlphaFold2/ColabFold, RFdiffusion partial diffusion, and HDOCKlite docking on v3.1 and v4 (requires GPU for folding/diffusion)"
   ]
 }

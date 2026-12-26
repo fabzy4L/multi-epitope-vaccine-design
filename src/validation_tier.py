@@ -216,8 +216,10 @@ construct_v3_1 = ConstructMetadata(
     validation_tier=ValidationTier.COMPUTATIONALLY_VERIFIED,
     validation_methods_completed=[
         "ProtParam", "NetMHCpan-4.1", "NetMHCIIpan-4.0",
-        "IEDB_population_coverage", "decoy_benchmark_KS_p6.87e-24",
-        "solubility_prescreen", "NetChop_junction_analysis"
+        "IEDB_population_coverage_world_37.84pct",
+        "decoy_benchmark_real_IEDB_KS_p1.65e-08",
+        "solubility_prescreen", "NetChop_junction_analysis",
+        "IEDB_processing_comparison"
     ],
     validation_pending=[
         "AlphaFold_structural", "RFdiffusion_ensemble",
@@ -270,4 +272,33 @@ construct_v3_1 = ConstructMetadata(
     ]
 )
 
-ALL_CONSTRUCTS = [construct_v1, construct_v2, construct_v3, construct_v3_1]
+construct_v4 = ConstructMetadata(
+    construct_id="v4_cys_free_broad_hla",
+    sequence=(
+        "MKKLLFAIPLVVPFYSHSGGGSAPPHALSGPGPGQTLLALHRSYLTPGD"
+        "GPGPGVNFNFNGLTGTGVLTKKGPGPGLPFNDGVYFAAYRLFRKSNLK"
+        "AAYFPNITNLSPFAAYYLQPRTFLLGGGSPAPAPGSHHHHHH"
+    ),
+    molecular_weight_kda=14.61,
+    theoretical_pi=10.06,
+    instability_index=40.10,       # BioPython ProtParam (lowest of all 5 constructs)
+    validation_tier=ValidationTier.COMPUTATIONALLY_VERIFIED,
+    validation_methods_completed=[
+        "ProtParam", "NetMHCpan-4.1", "NetMHCIIpan-4.0",
+        "IEDB_population_coverage_world_76.09pct",
+        "decoy_benchmark_real_IEDB_KS_p1.65e-08",
+        "solubility_prescreen", "IEDB_processing_comparison"
+    ],
+    validation_pending=[
+        "NetChop_3.1_v4", "VaxiJen_v4", "AllerTop_v4", "ToxinPred_v4",
+        "AlphaFold2_v4", "RFdiffusion_v4", "HDOCKlite_v4"
+    ],
+    known_design_flags=[
+        # FLAG_01 resolved: FPNITNLCPF -> FPNITNLSPF (0 free Cys; 4.70 nM B*35:01 + 40.26 nM B*07:02)
+        # FLAG_02 resolved: INITRFQTLLALHRS -> VNFNFNGLTGTGVLT (HLA-DRB1*01:01, 6.03 nM live IEDB)
+        # FLAG_03 resolved: VLYNSASFSTFK -> YLQPRTFLL (HLA-A*02:01 4.30 nM + HLA-B*08:01 19.89 nM)
+        # FLAG_04 resolved: single KKGPGPG junction retained from v3.1
+    ]
+)
+
+ALL_CONSTRUCTS = [construct_v1, construct_v2, construct_v3, construct_v3_1, construct_v4]

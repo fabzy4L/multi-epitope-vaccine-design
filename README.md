@@ -37,12 +37,13 @@ Computational pipeline for designing, scoring and structurally checking multi-ep
 |---|---|
 | MHC binding predictions processed | 44,332 |
 | Strong binders identified | 74 of 44,332 predictions (0.167%), 72 unique peptides |
-| Decoy benchmark | Not yet run — see note below |
-| Best MHC-I epitope | RLFRKSNLK — HLA-A\*03:01, 4.82 nM |
-| Best MHC-II epitope (in construct) | QTLLALHRSYLTPGD — HLA-DRB1\*15:01, 9.87 nM |
-| AlphaFold mean pLDDT | 36.4 (inconclusive — expected for chimeric construct) |
-| RFdiffusion ensemble | 5/5 epitopes viable, mean confidence 0.941 (n=16) |
-| Lead construct | v3.1 — 142 aa, 15.1 kDa, pI 10.13, GRAVY −0.147 |
+| Decoy benchmark (real IEDB, 2026-12-26) | Parent 10 median 6.61 nM vs 1,000 shuffled decoys 3,682.74 nM (KS D = 0.924, p = 1.65 × 10⁻⁸; 74 vs 9,800: KS D = 0.961, p = 3.19 × 10⁻⁶¹) |
+| Best MHC-I epitope | LPFNDGVYF (HLA-B\*35:01, 4.12 nM) · RLFRKSNLK (HLA-A\*03:01, 4.82 nM) |
+| Best MHC-II epitope (in construct) | QTLLALHRSYLTPGD (HLA-DRB1\*15:01, 9.87 nM) · v4 adds VNFNFNGLTGTGVLT (HLA-DRB1\*01:01, 5.35 nM / 6.03 nM live IEDB) |
+| AlphaFold mean pLDDT | 36.4 (inconclusive: expected for chimeric construct) |
+| RFdiffusion ensemble | 6/6 epitopes viable, mean confidence 0.938 (n=16; VLYNSASFSTFK 0.949) |
+| Official IEDB World population coverage | v3.1: 37.84% combined (Class I 23.81%, Class II 18.41%) · v4: 76.09% combined (Class I 66.42%, Class II 28.79%) |
+| Constructs | v3.1: 142 aa, 15.1 kDa, pI 10.13, GRAVY −0.147 · v4: 139 aa, 14.6 kDa, pI 10.06, GRAVY −0.151, instability 40.10, 0 Cys |
 
 ---
 
@@ -89,13 +90,16 @@ NetChop proteasomal cleavage validation → v3.1
 
 ## Validation Table
 
-| Property | v1 | v2 | v3 | v3.1 (lead) |
-|---|---|---|---|---|
-| Length (aa) | 171 | 172 | 144 | **142** |
-| MW (kDa) | 15.0 | 15.1 | 15.3 | **15.1** |
-| Theoretical pI | 10.33 | 10.12 | 10.22 | **10.13** |
-| GRAVY | — | — | −0.199 | **−0.147** |
-| Synthesis gate | — | — | BLOCKED | **CLEARED** |
+| Property | v1 | v2 | v3 | v3.1 | v4 (Cys-free) |
+|---|---|---|---|---|---|
+| Length (aa) | 171 | 172 | 144 | 142 | 139 |
+| MW (kDa) | 15.0 | 15.1 | 15.3 | 15.1 | 14.6 |
+| Theoretical pI (ProtParam) | 9.90 | 9.70 | 10.22 | 10.13 | 10.06 |
+| GRAVY | +0.009 | +0.072 | −0.199 | −0.147 | −0.151 |
+| Instability index | 46.23 | 41.04 | 41.01 | 42.64 | 40.10 |
+| Free cysteines | — | — | 1 | 1 | 0 |
+| IEDB World coverage (combined) | — | — | 37.84% | 37.84% | 76.09% |
+| NetChop / processing gate | — | — | BLOCKED | CLEARED (edit) | Single KK (IEDB proc checked) |
 
 ---
 

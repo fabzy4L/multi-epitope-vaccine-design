@@ -130,7 +130,7 @@ def plot_ensemble_epitope_scores(df: pd.DataFrame, output_path: str):
     data = [df[col].dropna().values for col in epitope_cols]
     labels = [col.replace("_mean", "") for col in epitope_cols]
 
-    bp = ax.boxplot(data, labels=labels, patch_artist=True,
+    bp = ax.boxplot(data, tick_labels=labels, patch_artist=True,
                     medianprops=dict(color="#f1f5f9", lw=2))
 
     colors = ["#e63946", "#2a9d8f", "#e9c46a", "#f4a261", "#a8dadc", "#c084fc"]
