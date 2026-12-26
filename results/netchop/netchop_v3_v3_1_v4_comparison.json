@@ -1,0 +1,68 @@
+{
+  "tool": "DTU NetChop 3.1 (C-term 3.0, threshold 0.5)",
+  "v3_jobid": "6A1D33D0002BF97E62F521C8",
+  "v3_1_and_v4_jobid": "6B2FD3CC0024BAEC78BFFB9F",
+  "v3": {
+    "length_aa": 144,
+    "total_cleavage_sites_ge_0_5": 60,
+    "junction_seq": "KKGPGPGKK",
+    "junction_range": "70-78",
+    "junction_max_score": 0.9476,
+    "junction_mean_score": 0.4108,
+    "gpgpg_spacer_max_score": 0.067,
+    "adj_mhc2_cterm_pos69": 0.2913,
+    "adj_mhc1_nterm_first_res": 0.8147,
+    "per_residue_junction": {
+      "K70": 0.9471,
+      "K71": 0.7883,
+      "G72": 0.067,
+      "P73": 0.0269,
+      "G74": 0.0259,
+      "P75": 0.0407,
+      "G76": 0.0556,
+      "K77": 0.9476,
+      "K78": 0.7985
+    }
+  },
+  "v3.1": {
+    "length_aa": 142,
+    "total_cleavage_sites_ge_0_5": 59,
+    "junction_seq": "KKGPGPG",
+    "junction_range": "70-76",
+    "junction_max_score": 0.9643,
+    "junction_mean_score": 0.2984,
+    "gpgpg_spacer_max_score": 0.11,
+    "adj_mhc2_cterm_pos69": 0.2751,
+    "adj_mhc1_nterm_first_res": 0.7253,
+    "per_residue_junction": {
+      "K70": 0.9643,
+      "K71": 0.866,
+      "G72": 0.06,
+      "P73": 0.0253,
+      "G74": 0.0263,
+      "P75": 0.11,
+      "G76": 0.0371
+    }
+  },
+  "v4": {
+    "length_aa": 139,
+    "total_cleavage_sites_ge_0_5": 52,
+    "junction_seq": "KKGPGPG",
+    "junction_range": "70-76",
+    "junction_max_score": 0.9769,
+    "junction_mean_score": 0.3044,
+    "gpgpg_spacer_max_score": 0.0675,
+    "adj_mhc2_cterm_pos69": 0.792,
+    "adj_mhc1_nterm_first_res": 0.5679,
+    "per_residue_junction": {
+      "K70": 0.9769,
+      "K71": 0.9514,
+      "G72": 0.0407,
+      "P73": 0.0229,
+      "G74": 0.0321,
+      "P75": 0.0675,
+      "G76": 0.0394
+    }
+  },
+  "interpretation": "Removing the trailing KK pair (res 77-78 in v3) eliminated the C-side double-lysine cleavage spike (K77=0.948, K78=0.799 in v3 vs G76=0.037 in v3.1 and 0.039 in v4) and lowered N-terminal LPFNDGVYF cleavage from 0.815 (v3) to 0.725 (v3.1) and 0.568 (v4). The GPGPG spacer (res 72-76) remains cleavage-silent (<=0.110), while the N-side KK (K70-K71) retains intended dibasic boundary cleavage (>0.86)."
+}
