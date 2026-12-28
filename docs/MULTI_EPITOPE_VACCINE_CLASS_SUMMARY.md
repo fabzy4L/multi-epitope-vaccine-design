@@ -15,7 +15,7 @@ In practice, reverse-vaccinology papers are easy to do poorly. A common mistake 
 
 ## Purpose
 
-The project tests whether an automated, threshold-gated immunoinformatics pipeline targeting SARS-CoV-2 Spike subunit S1 (residues 14–685, 685 aa) can assemble a multi-epitope candidate that satisfies six simultaneous biophysical and immunological constraints in silico:
+The project tests whether an automated, threshold-gated immunoinformatics pipeline targeting a 685-residue SARS-CoV-2 Spike window starting at canonical UniProt `P0DTC2` residue 14 (canonical coordinates 14–698, taken from prefusion-stabilized PDB `6XM4`, which spans S1 plus a 13-residue S2 N-terminal overhang) can assemble a multi-epitope candidate that satisfies six simultaneous biophysical and immunological constraints in silico:
 
 1. Strong predicted MHC-I and MHC-II binding across diverse human leukocyte antigen (HLA) alleles without collapsing into single-allele redundancy.
 2. Statistical separation from matched-allele shuffled decoy peptides evaluated through the same prediction engine.
@@ -32,7 +32,7 @@ All results in `multi-epitope-vaccine-design` are computational predictions. No 
 
 ### 1. Sliding-Window Epitope Enumeration and MHC Binding Prediction
 
-- **Antigen target (`src/epitope_extraction/create_epitope_files.py`):** SARS-CoV-2 Spike S1 (UniProt `P0DTC2`, coordinates 14–685). A 1-aa sliding window generated 3,380 MHC-I candidate peptides (lengths 8–12 aa) and 894 MHC-II candidates (lengths 12, 15, 18, and 20 aa), totaling 4,274 generated peptides.
+- **Antigen target (`src/epitope_extraction/create_epitope_files.py`):** A 685-aa Spike window (`sars_cov2_s1_domain.fasta`) taken from `sars_cov2_spike_full.fasta` (1,275 aa, PDB `6XM4` prefusion-stabilized construct), aligning to canonical UniProt `P0DTC2` residues 14–698 (see Audit Checkpoint 4). A 1-aa sliding window generated 3,380 MHC-I candidate peptides (lengths 8–12 aa) and 894 MHC-II candidates (lengths 12, 15, 18, and 20 aa), totaling 4,274 generated peptides.
 - **Pan-allelic binding prediction:** Queried through the IEDB web server using `NetMHCpan-4.1` across 11 MHC-I alleles (`HLA-A*01:01`, `*02:01`, `*03:01`, `*24:02`; `B*08:01`, `*35:01`, `*40:01`; `C*06:02`, `*07:01`, `*12:03`, `*15:02`) and `NetMHCIIpan-4.0` across 8 MHC-II alleles (`HLA-DRB1*01:01`, `*03:01`, `*07:01`, `*15:01`; `DRB3*01:01`, `*02:02`; `DRB4*01:01`; `DRB5*01:01`). Local `NetMHCpan-4.2` and `NetMHCIIpan-4.0` binaries are also staged in `tools/netmhc/` (kept out of public git).
 - **Filtering and penalized scoring (`src/verify_selectivity.py`, `src/scoring.py`):** Strong binders require $\text{IC}_{50} < 50\text{ nM}$ plus percentile rank $< 0.5\%$ (MHC-I) or $< 1.0\%$ (MHC-II). Composite ranking uses:
 
@@ -49,7 +49,7 @@ with hard exclusion of free cysteine residues and $\ge 60\%$ Hamming identity ag
 
 - **Physicochemical, antigenicity, coverage, and cleavage gates:**
   - BioPython `ProtParam` (`src/solubility_prescreen.py`) for MW, isoelectric point (pI), GRAVY hydropathicity, and instability index (II).
-  - `VaxiJen v2.0` (virus model, threshold 0.4) and `AllerTop v2.1` (`src/antigenicity.py`).
+  - `VaxiJen v2.0` (virus model, threshold 0.4) and `AllerTOP v. 2.0` (`src/antigenicity.py`).
   - `IEDB Population Coverage` (`src/run_population_coverage.py`).
   - DTU `NetChop 3.1` (C-term 3.0 network, cleavage threshold 0.5, mandatory redesign trigger $> 0.7$, `src/netchop_analysis.py`).
   - Codon optimization (JCat / JVirGel) is documented in notes as a future wet-lab step and has not been run.
@@ -57,7 +57,7 @@ with hard exclusion of free cysteine residues and $\ge 60\%$ Hamming identity ag
 ### 3. Structural Modeling, Docking, and ODE Immune Kinetics
 
 - **Folding and backbone design:** `AlphaFold2` / `ColabFold v1.6.3` (`alphafold2_ptm`, 5 models, 3 recycles; run both remotely and locally on an RTX 5060 GPU via `scripts/run_colabfold_wsl.sh`) plus `RFdiffusion` partial diffusion ($n = 16$ scaffolds on `v3`, `src/rfdiffusion_analysis.py`).
-- **Protein-protein docking (`src/docking_prep.py`, `src/docking_analysis.py`, `scripts/run_hdocklite_batch.sh`):** `HDOCKlite v1.1` generating 4,392 total models against four experimental receptors: TLR4/MD-2 (`3FXI`), HLA-A\*02:01 (`1HHH`), HLA-DR1 (`1DLH`), and IgG2a Fab (`1IGT`).
+- **Protein-protein docking (`src/docking_prep.py`, `src/docking_analysis.py`, `scripts/run_hdocklite_batch.sh`):** `HDOCKlite v1.1` generating 4,392 total models against four experimental receptors: TLR4/MD-2 (`3FXI`, 3.10 A), HLA-A\*02:01 (`1HHH`, 3.0 A, the coarsest structure in the Madden 1993 series; a higher-resolution HLA-A\*02:01 entry should be substituted if docking is re-run), HLA-DR1 (`1DLH`, 2.80 A), and intact mouse IgG2a immunoglobulin (`1IGT`, 2.8 A; note that `1IGT` is a full antibody rather than an isolated Fab fragment, leaving open which of the two Fab arms each reported ITScorePP contacts).
 - **Immune kinetics (`src/ode_immune_simulation.py`):** Because the legacy C-ImmSim web server was unreachable, a local SciPy ODE implementation of a Celada-Seiden compartmental model simulated a three-dose prime-boost schedule (days 1, 28, 56; 100 AU antigen; RS09 TLR4 adjuvant $4\times$ IL-12 boost; 360-day horizon).
 
 ### 4. Audit Checkpoints: Real Defects Caught in This Repository
@@ -65,7 +65,8 @@ with hard exclusion of free cysteine residues and $\ge 60\%$ Hamming identity ag
 1. **Retracted synthetic decoy benchmark (`results/RETRACTED_decoy_benchmark.md`):** An earlier benchmark compared real IEDB epitopes against synthetically drawn IC50 numbers rather than running shuffled sequences through IEDB. Retracting it and running real IEDB decoys (`results/decoy_benchmark_verified.json`) is a model example of scientific integrity.
 2. **HDOCK unit mislabeling (`blkphx-context/docs/handoffs/2026-12-26.md`):** HDOCK outputs dimensionless knowledge-based ITScorePP scores (typically $-200$ to $-400$), NOT thermodynamic binding free energies in kcal/mol. An earlier parser bug also distorted confidence values, and two legacy scripts (`src/docking_prep.py`, `src/structural_analysis/structural_validator.py`) still emit retired `< -8 kcal/mol` gates. Students must never equate empirical docking scores with kcal/mol.
 3. **225-peptide extraction discrepancy (`ARTICLE_Multi_Epitope_Vaccine_Design.md:33-36`):** Of 4,274 generated peptides, 4,049 unique peptides (44,332 allele-peptide rows) appeared in the IEDB export, leaving 225 unaccounted peptides flagged as an open audit item.
-4. **Single-sequence AlphaFold2 overinterpretation:** Because a chimeric multi-epitope fusion is synthetic and has virtually no natural homologs (MSA depth $n = 3$), AlphaFold2 returns low pLDDT ($36.41$–$38.1$) and pTM ($0.26$). Low pLDDT on a concatenated synthetic peptide with flexible `GGGS`/`GPGPG` linkers indicates lack of evolutionary co-variation and intrinsic disorder, not proof that individual epitopes fail to bind MHC grooves.
+4. **FASTA frame offset and engineered `6XM4` furin-site substitution:** Canonical S1 residues 14–685 is 672 aa, not 685 aa. The pipeline's `sars_cov2_s1_domain.fasta` is headed `residues_1-685`, yet its sequence actually starts at canonical `P0DTC2` residue 14 and runs 685 residues to 698, adding a 13-residue S2 N-terminal overhang. Worse, its parent FASTA (`6XM4_1|Chains A,B,C`) is a prefusion-stabilized construct carrying the engineered furin-site substitution `NSP-GSAS-SVASQ` in place of native viral `NSP-RRAR-SVASQ` (canonical 679–690), so four native S1 C-terminal residues were never searched and any 8–20-mer spanning 679–688 is a construct artifact. The lead epitopes carried into `v3.1`/`v4` are unaffected (`YLQPRTFLL` 269–277, `FPNITNLCPF` 329–338, `VNFNFNGLTGTGVLT` 539–553 map identically to canonical Spike), but the peptide census requires auditing alongside Checkpoint 3.
+5. **Single-sequence AlphaFold2 overinterpretation:** Because a chimeric multi-epitope fusion is synthetic and has virtually no natural homologs (MSA depth $n = 3$), AlphaFold2 returns low pLDDT ($36.41$–$38.1$) and pTM ($0.26$). Low pLDDT on a concatenated synthetic peptide with flexible `GGGS`/`GPGPG` linkers indicates lack of evolutionary co-variation and intrinsic disorder, not proof that individual epitopes fail to bind MHC grooves.
 
 ## Theory Behind It
 
@@ -99,7 +100,7 @@ An ODE model cannot predict exact human antibody titers in $\mu\text{g/mL}$ (hen
 
 ## Conclusion
 
-The `multi-epitope-vaccine-design` repository tracks an explicit, falsifiable progression across three construct generations (all values predicted in silico):
+The `multi-epitope-vaccine-design` repository tracks an explicit, falsifiable progression across three construct generations (all values predicted in silico; MHC binding predictions generated via IEDB `NetMHCpan-4.1` and `NetMHCIIpan-4.0`, whereas Theory and Current State of the Field also discuss `NetMHCIIpan-4.3`):
 
 | Metric | Construct `v3` | Construct `v3.1` (Audited Lead) | Construct `v4` (Cysteine-Free Broad-HLA Proposal) |
 |---|---|---|---|
@@ -108,28 +109,29 @@ The `multi-epitope-vaccine-design` repository tracks an explicit, falsifiable pr
 | Free Cysteine count | 1 (`FLAG_01`) | 1 (`FPNITNLCPF`, `FLAG_01`) | 0 (Cys-to-Ser `FPNITNLSPF`, resolved) |
 | NetChop 3.1 junction status | BLOCKED (`K77` = 0.9476, 60 sites) | PASS (`G76` = 0.037, 59 sites) | PASS (`G76` = 0.039, 52 sites; IEDB processing $0.30 \to 1.19$) |
 | IEDB World Coverage (Combined / I / II) | Not finalized | 37.84% (I: 23.81%, II: 18.41%) | 76.09% (I: 66.42%, II: 28.79%; Europe 87.21%) |
-| VaxiJen v2.0 / AllerTop v2.1 | Pending | 0.2592 construct (4/6 epitopes $\ge 0.4$, max 1.3964) / NON-ALLERGEN | Pending verification |
+| VaxiJen v2.0 / AllerTOP v. 2.0 | Pending | 0.2592 construct (4/6 epitopes $\ge 0.4$, max 1.3964) / NON-ALLERGEN | Pending verification |
 | AlphaFold2 mean pLDDT | 36.41 (pTM 0.26, MSA $n=3$) | 38.1 (RTX 5060 single-seq) | 36.1 (RTX 5060 single-seq) |
-| HDOCKlite top scores (dimensionless ITScorePP) | N/A | TLR4 $-287.59$, MHC-I $-283.83$, MHC-II $-327.22$, IgG $-331.36$ | TLR4 $-297.35$, MHC-I $-274.59$, MHC-II $-268.74$, IgG $-353.01$ |
+| HDOCKlite top scores (dimensionless ITScorePP) | N/A | TLR4 $-287.59$, MHC-I $-283.83$, MHC-II $-327.22$, IgG2a (`1IGT`) $-331.36$ | TLR4 $-297.35$, MHC-I $-274.59$, MHC-II $-268.74$, IgG2a (`1IGT`) $-353.01$ |
 
 Key statistical and dynamical checkpoints:
 
 - **Selectivity:** From 44,332 IEDB rows (4,049 unique peptides, 19 alleles), 74 strong binders passed ($0.167\%$; 44 MHC-I, 30 MHC-II; 72 unique). Against 1,000 matched-allele shuffled decoys (median $3,682.74\text{ nM}$), the 10 parent epitopes (median $6.61\text{ nM}$) separated cleanly (KS $D = 0.924$, $p = 1.651 \times 10^{-8}$; MWU $p = 9.898 \times 10^{-8}$). Against 9,800 all-allele decoys (median $12,111.38\text{ nM}$), all 74 S1 binders (median $23.54\text{ nM}$) separated with KS $D = 0.9613$ ($p = 3.193 \times 10^{-61}$).
 - **RFdiffusion (`v3`, $n = 16$):** 6/6 epitopes retained geometric accessibility (mean confidence 0.938).
 - **ODE kinetics (`v3.1`):** Predicted peaks at IgM 1,536.24 AU (day 40), IgG 3,351.59 AU (day 69, IgG2/IgG1 ratio 2.75), IFN-$\gamma$ 278.59 AU, IL-2 103.18 AU, IL-12 34.77 AU, $T_H$ 115.64 AU, and $T_C$ 66.59 AU.
-- **Open engineering limits:** High pI ($> 10$) favors mammalian expression (HEK293/CHO) over *E. coli* inclusion-body refolding; `v4` still requires VaxiJen, AllerTop, ToxinPred, and RFdiffusion evaluation; and no wet-lab ELISpot, MHC tetramer binding, or neutralization assay has been run.
+- **Open engineering limits:** High pI ($> 10$) favors mammalian expression (HEK293/CHO) over *E. coli* inclusion-body refolding; `v4` still requires VaxiJen, AllerTOP v. 2.0, ToxinPred, and RFdiffusion evaluation; and no wet-lab ELISpot, MHC tetramer binding, or neutralization assay has been run.
 
 ### Student Exercises (Without AI Doing the Work)
 
 1. **Population coverage by hand:** Using published allele frequencies for `HLA-A*02:01`, `HLA-A*03:01`, and `HLA-B*35:01`, compute the theoretical Class I coverage jump between `v3.1` and `v4` assuming Hardy-Weinberg equilibrium and compare against IEDB's 23.81% vs. 66.42% output.
 2. **Decoy pipeline audit:** Generate 500 dinucleotide- or amino-acid-composition-preserved shuffles of the 6 `v4` epitopes, check whether any accidentally trigger a $\ge 60\%$ Hamming hit against human proteome sequences, and derive why composition-matched shuffles are a stricter null model than uniform random peptides.
 3. **ODE sensitivity analysis:** Vary the RS09 IL-12 multiplier ($1\times$ to $8\times$) and antigen clearance rate in `src/ode_immune_simulation.py` to find the parameter regime where IgG2/IgG1 flips below 1.0, and state which biological assumptions are unidentifiable without experimental titers.
+4. **FASTA provenance and furin-site audit:** Align `sars_cov2_s1_domain.fasta` against canonical UniProt `P0DTC2`, identify the 13-residue frame offset (14–698 vs. header `1–685`) and the four engineered `GSAS` furin-site substitutions (`679–690`), and list every generated sliding-window peptide that must be discarded as a `6XM4` construct artifact.
 
 ## Current State of the Field
 
 Classical SVM and PSSM epitope predictors (such as Tsai & Ng 2017 Ch. 9) have been superseded by deep-learning pan-allelic models trained on hundreds of thousands of immunopeptidomics (LC-MS/MS eluted ligand) observations (`NetMHCpan-4.1/4.2`, `NetMHCIIpan-4.3`, `MHCflurry 2.0`, `MixMHCpred`). Beyond binding alone, structure-based vaccine design (Graham, Gilman, & McLellan, 2019) showed during COVID-19 that stabilizing prefusion viral conformations (such as the 2P proline mutations in Spike mRNA vaccines) elicits far stronger neutralizing antibody responses than unstructured linear peptides.
 
-The hardest remaining bottleneck in computational immunology is not peptide-MHC binding, which models predict reliably, but T-cell receptor (TCR) recognition and in vivo immunogenicity. Brlek et al. (2026, *Front. Genet.*) review contemporary transformer and multi-modal peptide cancer vaccine pipelines and flag high false-positive rates, biased training corpora, and the fact that prediction only pays off when coupled to wet-lab assays. Taking a major step toward that bottleneck, Woods et al. (2026, *Science Advances*) applied AlphaFold 3 to predict full MHC:peptide:TCR ternary structures across $>9,000$ TCRs and $>1,000$ epitopes, extracting structural features that achieved median AUC $0.81\text{–}0.92$ on previously unseen epitopes. Even at AUC 0.85, however, computational pipelines rank candidates for experimental triage rather than proving human immunogenicity.
+The hardest remaining bottleneck in computational immunology is not peptide-MHC binding, which models predict reliably, but T-cell receptor (TCR) recognition and in vivo immunogenicity. Brlek et al. (2026, *Front. Genet.*) review contemporary transformer and multi-modal peptide cancer vaccine pipelines and flag high false-positive rates, biased training corpora, and the fact that prediction only pays off when coupled to wet-lab assays. Taking a major step toward that bottleneck, Woods et al. (2026, *Science Advances*) applied AlphaFold 3 to predict full MHC:peptide:TCR ternary structures across $>9,000$ TCRs, $>1,000$ epitopes, and $>70$ MHC class I/II alleles, extracting structural features that achieved median AUC $0.81\text{–}0.92$ on previously unseen epitopes. Even at AUC 0.85, however, computational pipelines rank candidates for experimental triage rather than proving human immunogenicity.
 
 ## References
 
@@ -156,7 +158,7 @@ The hardest remaining bottleneck in computational immunology is not peptide-MHC 
 8. Rappuoli, R. (2000). Reverse vaccinology. *Curr. Opin. Microbiol.*, 3(5), 445–450. DOI: `10.1016/S1369-5274(00)00119-3`.
 9. Graham, B. S., Gilman, M. S. A., & McLellan, J. S. (2019). Structure-based vaccine antigen design. *Annu. Rev. Med.*, 70, 91–104. DOI: `10.1146/annurev-med-121217-094234`.
 10. O'Donnell, T. J., Rubinsteyn, A., & Laserson, U. (2020). MHCflurry 2.0: improved pan-allele prediction of MHC class I-presented peptides by incorporating antigen processing. *Cell Systems*, 11(1), 42–48. DOI: `10.1016/j.cels.2020.06.010`.
-11. Nilsson, J. B., Kaabinejadian, S., Yari, H., et al. (2023). Machine learning reveals limited contribution of trans-only encoded variants to the HLA-DQ immunopeptidome (NetMHCIIpan-4.3). *Science Advances*. DOI: `10.1126/sciadv.adj6367`.
-12. Brlek, P., Kolic, J., Bulic, L., Skaro, V., & Primorac, D. (2026). AI in peptide cancer vaccine design. *Front. Genet.* DOI: `10.3389/fgene.2026.1875066`.
-13. Woods, L. J., Neff, B., Lahouel, K., et al. (2026). Predicting TCR antigen specificity with AlphaFold 3. *Science Advances*. DOI: `10.1126/sciadv.aef5674`.
+11. Nilsson, J. B., Kaabinejadian, S., Yari, H., et al. (2023). Accurate prediction of HLA class II antigen presentation across all loci using tailored data acquisition and refined machine learning (NetMHCIIpan-4.3). *Science Advances*, 9. DOI: `10.1126/sciadv.adj6367`.
+12. Brlek, P., Kolic, J., Bulic, L., Skaro, V., & Primorac, D. (2026). Artificial intelligence in peptide cancer vaccine design: from neoantigen discovery to immunogenicity prediction. *Front. Genet.*, 17, 1875066. DOI: `10.3389/fgene.2026.1875066`.
+13. Woods, L. J., Neff, B., Lahouel, K., et al. (2026). General prediction of T cell receptor antigen specificity from sequence using AlphaFold 3. *Science Advances*, 12(44), eaef5674. DOI: `10.1126/sciadv.aef5674`.
 14. Murphy, K., Weaver, C., & Berg, L. (2022). *Janeway's Immunobiology* (10th ed.). W. W. Norton. (Gap filler: proteasome, TAP, MHC polymorphism, and germinal center kinetics).
