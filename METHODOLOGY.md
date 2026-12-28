@@ -57,28 +57,34 @@ SARS-CoV-2 Spike Window (685 aa; P0DTC2 1–685, signal peptide + S1)
 **Rationale:** covers the full S1 subunit, the receptor-binding domain included.  
 **Length:** 685 amino acids.
 
-**Sequence provenance audit (2026-12-28, corrected).** The repository holds two different
-685-residue windows in `analysis/sars_cov2/02_epitope_prediction/`, and the code does not record
-which one produced the committed results:
+**Sequence provenance audit (2026-12-28).** The screen ran on canonical Spike, established three
+ways from the committed outputs:
 
-| File | Origin | Canonical span | Furin motif at 682–685 |
+1. The batch files under `src/epitope_extraction/epitope_files_for_iedb/batch_submission_files/`
+   contain **53** peptides carrying the native `RRAR` furin motif (for example `TQTNSPRRAR`,
+   canonical 676-685) and **zero** carrying `GSAS`.
+2. The MHC-I total closes exactly on a 685-residue canonical window: 8- through 12-mers at a
+   1-residue step give 678 + 677 + 676 + 675 + 674 = 3,380.
+3. Every lead epitope in `v3.1` and `v4` maps to canonical `P0DTC2` (`269-277`, `329-338`,
+   `539-553`).
+
+The audit also surfaced a second 685-residue window in the same directory, which is worth recording
+because the two are easy to confuse from the code alone:
+
+| File | Origin | Canonical span | Furin motif at 682-685 |
 |---|---|---|---|
-| `s1_candidates.fasta` | translated from `NC_045512.2` | 1–685 | native `RRAR` |
-| `sars_cov2_s1_domain.fasta` | cut from prefusion-stabilized PDB `6XM4` | 14–698 | `GSAS` (`R682G`, `R683S`, `R685S`; `A684` unchanged, no other mismatch) |
+| `s1_candidates.fasta` | translated from `NC_045512.2` | 1-685 | native `RRAR` |
+| `sars_cov2_s1_domain.fasta` | cut from prefusion-stabilized PDB `6XM4` | 14-698 | `GSAS` (`R682G`, `R683S`, `R685S`; `A684` unchanged, no other mismatch) |
 
-`src/epitope_extraction/create_epitope_files.py:57` defaults to the second file, which invites the
-conclusion that the screen inherited the `GSAS` substitution. It did not. The committed batch files
-under `src/epitope_extraction/epitope_files_for_iedb/batch_submission_files/` contain **zero**
-peptides carrying `GSAS` and **53** carrying native `RRAR` (for example `TQTNSPRRAR`, canonical
-676–685), and the MHC-I total closes only on the canonical window: 8- through 12-mers at a
-1-residue step over 685 residues gives 678 + 677 + 676 + 675 + 674 = 3,380. The results came from
-`s1_candidates.fasta`, and the provenance had to be recovered from the output.
+`src/epitope_extraction/create_epitope_files.py:57` carries the second file as its default argument,
+so a reading of the code alone suggests the construct window; the peptides settle it in favour of the
+canonical one. A note written earlier the same day took the default argument at face value and said
+the screen used the `6XM4` window; the peptide evidence above supersedes it.
 
-An earlier version of this note, written on 2026-12-28, stated that the screen ran on the `6XM4`
-window. That was inferred from the default argument without testing the peptides, and is withdrawn.
-
-**Open action:** re-run the extraction from an explicit path and record the input path, SHA-256 and
-date alongside the results, so this question cannot be asked again.
+**Proposed method.** Pass the input path explicitly and record it with its SHA-256 and the run date
+beside the results. The window is then confirmed by reading one line rather than by reconstructing it
+from the peptides, and the same three checks above become a regression test rather than a one-off
+investigation.
 
 ```python
 # Window that produced the committed results, on canonical UniProt P0DTC2
