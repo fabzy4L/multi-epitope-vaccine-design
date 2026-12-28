@@ -28,7 +28,7 @@ The rapid development of effective vaccines against emerging pathogens requires 
 
 ### 1.3 Pipeline Overview
 ```
-SARS-CoV-2 S1 Protein (685 aa)
+SARS-CoV-2 Spike 6XM4 Window (685 aa; P0DTC2 14–698)
          |
          v
    Epitope Generation (4,274 candidates)
@@ -53,15 +53,15 @@ SARS-CoV-2 S1 Protein (685 aa)
 ### 2.1 Sequence Data and Preparation
 
 #### 2.1.1 Target Protein Selection
-**Source:** SARS-CoV-2 spike protein S1 subunit (UniProt: P0DTC2)  
-**Rationale:** S1 subunit contains receptor-binding domain critical for viral entry  
-**Length:** 685 amino acids  
-**Extraction Method:** Automated sequence processing from reference genome NC_045512.2  
+**Source:** SARS-CoV-2 Spike prefusion-stabilized construct (PDB `6XM4`, `sars_cov2_spike_full.fasta`, 1,275 aa), mapped to canonical UniProt `P0DTC2`  
+**Rationale:** Covers the full S1 subunit (including the receptor-binding domain) plus a 13-residue S2 N-terminal overhang  
+**Length:** 685 amino acids (canonical `P0DTC2` coordinates 14–698; note that canonical S1 14–685 is 672 aa)  
+**Sequence Provenance Audit (2026-12-28):** Relative to canonical `P0DTC2` (NC_045512.2), the `6XM4` window replaces the `RRAR` furin cleavage motif at 682–685 with `GSAS` (three substitutions: `R682G`, `R683S`, `R685S`; `A684` unchanged), with zero other mismatches across the 685 residues. All lead epitopes in `v3.1` and `v4` (`269–277`, `329–338`, `539–553`) sit on canonical Spike outside the substituted region.  
 
 ```python
-# S1 domain extraction coordinates
-s1_start = 14  # Signal peptide end
-s1_end = 685   # S1/S2 cleavage site
+# Actual 685-aa window coordinates on canonical UniProt P0DTC2 (from PDB 6XM4)
+window_start = 14   # Signal peptide end
+window_end = 698    # Includes 13-aa S2 N-terminal overhang; GSAS replaces RRAR at 682-685
 ```
 
 #### 2.1.2 Epitope Candidate Generation
