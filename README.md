@@ -67,7 +67,7 @@ AAYFPNITNLCPFAAYVLYNSASFSTFKGGGSPAPAPGSHHHHHH
 ## Pipeline
 
 ```
-SARS-CoV-2 Spike 6XM4 window (685 aa; canonical P0DTC2 14–698, GSAS furin substitution at 682–685)
+SARS-CoV-2 Spike window (685 aa; canonical P0DTC2 1–685, signal peptide + S1; see the provenance note in METHODOLOGY.md)
     ↓
 Sliding-window epitope generation (4,274 candidates)
     ↓

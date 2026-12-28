@@ -28,7 +28,7 @@ The rapid development of effective vaccines against emerging pathogens requires 
 
 ### 1.3 Pipeline Overview
 ```
-SARS-CoV-2 Spike 6XM4 Window (685 aa; P0DTC2 14–698)
+SARS-CoV-2 Spike Window (685 aa; P0DTC2 1–685, signal peptide + S1)
          |
          v
    Epitope Generation (4,274 candidates)
@@ -53,15 +53,37 @@ SARS-CoV-2 Spike 6XM4 Window (685 aa; P0DTC2 14–698)
 ### 2.1 Sequence Data and Preparation
 
 #### 2.1.1 Target Protein Selection
-**Source:** SARS-CoV-2 Spike prefusion-stabilized construct (PDB `6XM4`, `sars_cov2_spike_full.fasta`, 1,275 aa), mapped to canonical UniProt `P0DTC2`  
-**Rationale:** Covers the full S1 subunit (including the receptor-binding domain) plus a 13-residue S2 N-terminal overhang  
-**Length:** 685 amino acids (canonical `P0DTC2` coordinates 14–698; note that canonical S1 14–685 is 672 aa)  
-**Sequence Provenance Audit (2026-12-28):** Relative to canonical `P0DTC2` (NC_045512.2), the `6XM4` window replaces the `RRAR` furin cleavage motif at 682–685 with `GSAS` (three substitutions: `R682G`, `R683S`, `R685S`; `A684` unchanged), with zero other mismatches across the 685 residues. All lead epitopes in `v3.1` and `v4` (`269–277`, `329–338`, `539–553`) sit on canonical Spike outside the substituted region.  
+**Source:** a 685-residue Spike window spanning canonical UniProt `P0DTC2` 1–685, the signal peptide plus the S1 subunit. Note that S1 proper is 14–685, which is 672 aa, so "S1, 685 aa" is wrong either way.  
+**Rationale:** covers the full S1 subunit, the receptor-binding domain included.  
+**Length:** 685 amino acids.
+
+**Sequence provenance audit (2026-12-28, corrected).** The repository holds two different
+685-residue windows in `analysis/sars_cov2/02_epitope_prediction/`, and the code does not record
+which one produced the committed results:
+
+| File | Origin | Canonical span | Furin motif at 682–685 |
+|---|---|---|---|
+| `s1_candidates.fasta` | translated from `NC_045512.2` | 1–685 | native `RRAR` |
+| `sars_cov2_s1_domain.fasta` | cut from prefusion-stabilized PDB `6XM4` | 14–698 | `GSAS` (`R682G`, `R683S`, `R685S`; `A684` unchanged, no other mismatch) |
+
+`src/epitope_extraction/create_epitope_files.py:57` defaults to the second file, which invites the
+conclusion that the screen inherited the `GSAS` substitution. It did not. The committed batch files
+under `src/epitope_extraction/epitope_files_for_iedb/batch_submission_files/` contain **zero**
+peptides carrying `GSAS` and **53** carrying native `RRAR` (for example `TQTNSPRRAR`, canonical
+676–685), and the MHC-I total closes only on the canonical window: 8- through 12-mers at a
+1-residue step over 685 residues gives 678 + 677 + 676 + 675 + 674 = 3,380. The results came from
+`s1_candidates.fasta`, and the provenance had to be recovered from the output.
+
+An earlier version of this note, written on 2026-12-28, stated that the screen ran on the `6XM4`
+window. That was inferred from the default argument without testing the peptides, and is withdrawn.
+
+**Open action:** re-run the extraction from an explicit path and record the input path, SHA-256 and
+date alongside the results, so this question cannot be asked again.
 
 ```python
-# Actual 685-aa window coordinates on canonical UniProt P0DTC2 (from PDB 6XM4)
-window_start = 14   # Signal peptide end
-window_end = 698    # Includes 13-aa S2 N-terminal overhang; GSAS replaces RRAR at 682-685
+# Window that produced the committed results, on canonical UniProt P0DTC2
+window_start = 1    # signal peptide (1-13) included
+window_end = 685    # end of S1
 ```
 
 #### 2.1.2 Epitope Candidate Generation
